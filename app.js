@@ -441,10 +441,11 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
  L.addEventListener("pointerdown",explosao);
  L.addEventListener("focus",()=>ativa(1200));}
 
-/* segredo: 2 toques/cliques seguidos na logo abrem o Laboratório de Misturas */
-{const L=document.getElementById("logo");let t0=0;
- L.addEventListener("click",e=>{const agora=performance.now();
-  if(agora-t0<550){t0=0;e.preventDefault();location.hash="laboratorio";return}
-  t0=agora});}
+/* segredo: 5 toques/cliques seguidos na logo abrem o Laboratório de Misturas */
+{const L=document.getElementById("logo");let n=0,t0=0,dica=null;
+ const aviso=txt=>{if(!dica){dica=document.createElement("div");dica.className="egg-dica";document.body.appendChild(dica)}const r=L.getBoundingClientRect();dica.textContent=txt;dica.style.left=(r.left+r.width/2)+"px";dica.style.top=(r.bottom+8)+"px";dica.classList.remove("vis");void dica.offsetWidth;dica.classList.add("vis")};
+ L.addEventListener("click",e=>{const agora=performance.now();if(agora-t0>1200)n=0;t0=agora;n++;
+  if(n===3)aviso("Hmm... mais 2!");if(n===4)aviso("Quase... mais 1!");
+  if(n>=5){n=0;e.preventDefault();location.hash="laboratorio"}});}
 addEventListener("hashchange",rota);rota();
 }
