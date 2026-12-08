@@ -18,8 +18,7 @@ Site de estudos de Farmácia: revisão das disciplinas, simulados e ferramentas 
 - **Glossário**, **Corpo humano** e **Moléculas e tabela periódica** interativos.
 - **Anotações** livres.
 - Logo animada no cabeçalho (faíscas, gotas, bolhas e fórmulas ao passar o mouse ou tocar).
-- Segredo: clique 10 vezes seguidas na logo para abrir o minigame Pega-Átomo.
-- **Laboratório de Misturas:** jogo de combinar química com mais de 2.600 itens (elementos, moléculas, orgânicos, sais, ácidos, bases, óxidos e fármacos), reações com subprodutos (neutralização, efervescência, acetilação), fusão nuclear e um livro de descobertas. O motor fica em `lab.js`.
+- **Segredo — Laboratório de Misturas** (clique 2 vezes seguidas na logo): jogo de combinar química com mais de 2.600 itens (elementos, moléculas, orgânicos, sais, ácidos, bases, óxidos e fármacos), reações com subprodutos (neutralização, efervescência, acetilação), fusão nuclear e um livro de descobertas. O motor fica em `lab.js`.
 - Tema claro e escuro, busca em todo o site, versão para celular.
 
 ## Arquivos
