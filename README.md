@@ -21,6 +21,7 @@ Site de estudos de Farmácia: revisão das disciplinas, simulados e ferramentas 
 - **Segredo — Laboratório de Misturas** (clique 5 vezes seguidas na logo): jogo de combinar química com mais de 2.600 itens (elementos, moléculas, orgânicos, sais, ácidos, bases, óxidos e fármacos), reações com subprodutos (neutralização, efervescência, acetilação), fusão nuclear e um livro de descobertas. O motor fica em `lab.js`.
 - Tela de login (entrar / criar conta) no estilo do Mercado Negro. As contas ficam só no navegador, com a senha guardada como hash.
 - Rodinha do mouse rola as áreas horizontais.
+- Painel de sugestões na tela inicial: abre um pedido (issue) já preenchido neste repositório ou envia pelo WhatsApp.
 - Tema claro e escuro, busca em todo o site, versão para celular.
 
 ## Arquivos

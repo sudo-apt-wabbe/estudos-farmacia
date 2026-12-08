@@ -74,6 +74,7 @@ P.inicio=()=>{
   <div class="banners">
    <a class="banner banner-p glass" href="#${esc(last?last.r:menor.id)}" id="cont"><div><span class="etq">${last?"Continuar de onde parei":"Sugestão para começar"}</span><h1>${esc(last?last.l:menor.nome)}</h1><p>${esc(last?last.s:"É a disciplina com menos assuntos revisados.")}</p>
     <div class="bprog"><span>Progresso geral</span><span class="bar"><i data-w="${p}"></i></span><b style="color:#fff">${p}%</b></div><span class="bbtn">Continuar ${ico("seta")}</span></div><span class="bnum" aria-hidden="true">${p}%</span></a>
+   <section class="banner glass fb" id="fb" aria-label="Enviar sugestão"></section>
    <div class="banners-lado">
     <a class="banner glass" href="#agenda"><div><span class="etq">Próxima prova</span><h2>${prx?esc(prx.t):"Nenhuma prova marcada"}</h2><p>${prx?`${pdate(prx.d).getDate()} de ${MES[pdate(prx.d).getMonth()]} · <b style="color:var(--ink)">${emDias(dias(prx.d))}</b>`:"Marque na agenda para ver a contagem aqui."}</p></div><span class="bic">${ico("agenda")}</span></a>
     <a class="banner glass" href="#simulado"><div><span class="etq">Simulado</span><h2>${ult?`Última nota: ${nf(ult.nota,1)}`:"Teste o que você sabe"}</h2><p>${ult?"Faça outro e tente bater sua nota.":"Questões com cronômetro e gabarito comentado."}</p></div><span class="bic">${ico("prova")}</span></a>
@@ -87,8 +88,32 @@ P.inicio=()=>{
   <div class="sec"><h2>Disciplinas</h2><a class="btn g sm" href="#disciplinas">Ver todas</a></div>
   <div class="grid st">${D.map(cardDisc).join("")}</div>`;
   if(last)$("#cont").onclick=e=>{if(last.go){e.preventDefault();ir(last.go)}};
+  feedback();
   animar();
 };
+/* painel de sugestões: abre uma issue já preenchida no repositório do GitHub (ou manda pelo WhatsApp) */
+const REPO="https://github.com/sudo-apt-wabbe/yaya-simulado";
+function feedback(){
+  const box=$("#fb");if(!box)return;
+  const TIPOS=["Nova função","Conteúdo ou questão","Encontrei um erro","Visual"];let tipo=TIPOS[0];
+  box.innerHTML=`<div class="fb-top"><span class="etq">Sugestões</span>${ico("nota","i fb-ic")}</div>
+   <h2>O que podemos melhorar no site?</h2>
+   <div class="fb-tipos" role="group" aria-label="Tipo de sugestão">${TIPOS.map((t,k)=>`<button class="chip" aria-pressed="${k===0}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+   <label class="fb-campo"><span class="sr">Sua sugestão</span><textarea id="fb-txt" rows="4" maxlength="1500" placeholder="Ex.: queria flashcards de farmacologia, ou a questão 3 de química está com a resposta errada..."></textarea></label>
+   <div class="fb-bts"><button class="btn" id="fb-gh">${ico("seta")} Enviar pelo GitHub</button><button class="btn g" id="fb-wa">Enviar pelo WhatsApp</button></div>
+   <p class="fb-nota">No GitHub a sugestão vira um pedido no repositório do site (precisa de uma conta gratuita lá). Pelo WhatsApp, você escolhe para quem mandar.</p>`;
+  box.querySelectorAll(".fb-tipos .chip").forEach(b=>b.onclick=()=>{tipo=b.dataset.t;box.querySelectorAll(".fb-tipos .chip").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  const txt=box.querySelector("#fb-txt");
+  const pronto=()=>{const t=txt.value.trim();if(t.length<5){txt.focus();txt.classList.remove("fb-err");void txt.offsetWidth;txt.classList.add("fb-err");return null}return t};
+  const quem=()=>(window.CONTA&&CONTA.nome())||"";
+  box.querySelector("#fb-gh").onclick=()=>{const t=pronto();if(!t)return;
+    const titulo=`[${tipo}] ${t.replace(/\s+/g," ").slice(0,60)}${t.length>60?"…":""}`;
+    const corpo=`**Tipo:** ${tipo}\n\n**Sugestão:**\n${t}\n\n---\n${quem()?`Enviado por: ${quem()}\n`:""}Enviado pelo site em ${new Date().toLocaleDateString("pt-BR")}`;
+    window.open(`${REPO}/issues/new?title=${encodeURIComponent(titulo)}&body=${encodeURIComponent(corpo)}`,"_blank","noopener");obrigado()};
+  box.querySelector("#fb-wa").onclick=()=>{const t=pronto();if(!t)return;
+    window.open(`https://wa.me/?text=${encodeURIComponent(`Sugestão para o site Estudos de Farmácia (${tipo}):\n${t}`)}`,"_blank","noopener");obrigado()};
+  function obrigado(){const n=document.createElement("p");n.className="fb-obg";n.textContent="Obrigado! Se a janela não abriu, verifique se o navegador bloqueou pop-ups.";box.querySelector(".fb-obg")?.remove();box.querySelector(".fb-bts").after(n);txt.value=""}
+}
 /* busca no cabeçalho, em todas as páginas */
 {const q=$("#hq"),res=$("#hres");let idx=null;
  q.addEventListener("focus",()=>idx=indice());
