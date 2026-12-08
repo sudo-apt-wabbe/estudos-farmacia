@@ -83,7 +83,7 @@ P.inicio=()=>{
    <div>${ico("livro")}<span><b>${D.length}</b><span>disciplinas</span></span></div>
    <div>${ico("nota")}<span><b>${nCards}</b><span>flashcards</span></span></div>
    <div>${ico("prova")}<span><b>${nQ}+</b><span>questões no simulado</span></span></div></div>
-  <div class="circulos">${[["simulado","prova","Simulado"],["agenda","agenda","Agenda"],["glossario","gloss","Glossário"],["corpo","corpo","Corpo humano"],["moleculas","atomo","Moléculas"],["anotacoes","nota","Anotações"]].map(t=>`<a class="circ glass" href="#${t[0]}">${ico(t[1])}${t[2]}</a>`).join("")}</div>
+  <div class="circulos">${[["simulado","prova","Simulado"],["agenda","agenda","Agenda"],["glossario","gloss","Glossário"],["corpo","corpo","Corpo humano"],["moleculas","atomo","Moléculas"],["laboratorio","frasco","Laboratório"],["anotacoes","nota","Anotações"]].map(t=>`<a class="circ glass" href="#${t[0]}">${ico(t[1])}${t[2]}</a>`).join("")}</div>
   <div class="sec"><h2>Disciplinas</h2><a class="btn g sm" href="#disciplinas">Ver todas</a></div>
   <div class="grid st">${D.map(cardDisc).join("")}</div>`;
   if(last)$("#cont").onclick=e=>{if(last.go){e.preventDefault();ir(last.go)}};
@@ -237,6 +237,7 @@ function tabela(box){
 }
 
 /* ----- anotações ----- */
+P.laboratorio=()=>LAB.render(view,{esc,ico});
 P.anotacoes=()=>{view.innerHTML=`<div class="head"><h1>Anotações</h1><p>Um bloco para cada disciplina e um geral. Salva sozinho neste navegador.</p></div><div id="nb" style="display:grid;gap:14px"></div>`;
   const nb=$("#nb");notaBox(nb,"geral","Geral");D.forEach(d=>notaBox(nb,d.id,d.nome,true))};
 
@@ -373,7 +374,7 @@ function simRes(){
 function rota(){
   const h=location.hash.slice(1)||"inicio",d=byId(h);
   document.body.classList.remove("inexam");$("#more-m")?.classList.add("hide");$("#tmore-m")?.classList.add("hide");
-  const grupo=d?"disciplinas":["glossario","corpo","moleculas","anotacoes"].includes(h)?"mais":h;
+  const grupo=d?"disciplinas":["glossario","corpo","moleculas","anotacoes","laboratorio"].includes(h)?"mais":h;
   $$("[data-r]").forEach(a=>{if(a.dataset.r===grupo)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   view.replaceChildren();
   if(d)pDisc(d);else (P[h]||P.inicio)();
