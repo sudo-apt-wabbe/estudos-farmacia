@@ -22,6 +22,7 @@ Site de estudos de Farmácia: revisão das disciplinas, simulados e ferramentas 
 - Tela de login (entrar / criar conta) no estilo do Mercado Negro. As contas ficam só no navegador, com a senha guardada como hash.
 - Rodinha do mouse rola as áreas horizontais.
 - Painel de sugestões na tela inicial: abre um pedido (issue) já preenchido neste repositório ou envia pelo WhatsApp.
+- **Criar matéria com IA** (Mais → Criar matéria com IA): o site gera um pedido para o ChatGPT/Gemini com uma tabela de palavras-código sorteada; a IA escreve o gabarito como palavras e só o site sabe ler.
 - Tema claro e escuro, busca em todo o site, versão para celular.
 
 ## Arquivos

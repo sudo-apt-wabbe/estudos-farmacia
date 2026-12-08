@@ -295,6 +295,7 @@ P.simulado=()=>{document.body.classList.toggle("inexam",S.fase==="prova");if(S.f
 function simSetup(){
   view.innerHTML=`<div class="head"><h1>Simulado</h1><p>Escolha as disciplinas, a dificuldade e quantas questões. Cálculos e química sorteiam números novos a cada prova.</p></div>
   <div class="simset"><div style="display:grid;gap:16px"><div class="glass pad"><h3>Disciplinas</h3><div class="chips" id="sm" style="margin-top:10px"></div><div class="row" style="margin-top:10px"><button class="btn g sm" id="sa">Todas</button><button class="btn g sm" id="sn">Limpar</button></div></div>
+   <a class="glass pad ia-cta" href="#criar-ia"><span class="ia-cta-ic">${ico("frasco")}</span><span><b>Criar matéria com IA</b><small>O ChatGPT cria as questões e o gabarito chega escondido.</small></span>${ico("seta")}</a>
    <details class="glass pad imp"><summary>Importar questões suas</summary>
     <p class="soft" style="margin:6px 0">Cole as questões ou abra um arquivo .txt. A linha com * é a certa. Nível e Imagem são opcionais. Separe as questões com uma linha em branco.</p>
 <pre>Matéria: Fisiologia humana
@@ -332,6 +333,122 @@ Explicação: O glucagon libera glicose do fígado.</pre>
   $("#mine").onclick=e=>{const b=e.target.closest("[data-dx]");if(!b)return;delete dados.xq[b.dataset.dx];dados.sel=dados.sel.filter(x=>mats().includes(x));salvar();draw()};
   draw();
 }
+/* ===== Criar matéria com IA =====
+   O site monta um prompt para o ChatGPT (ou outra IA) com uma tabela de
+   palavras-código sorteada na hora: a IA escreve a resposta certa como
+   uma palavra (ex.: "cravo"), e só o site sabe qual letra ela representa. */
+const K_IA="estudos-yaya-ia";
+const PALAVRAS="alecrim arruda babosa boldo calendula camomila canela cravo gengibre guaco hortela jasmim lavanda lirio malva manjericao melissa orquidea papoula rosa salvia tulipa violeta girassol acafrao anis cidreira louro menta tomilho urtiga valeriana verbena begonia dalia gerbera hibisco azaleia magnolia lotus".split(" ");
+const iaLer=()=>{try{return JSON.parse(localStorage.getItem(K_IA))||[]}catch(e){return[]}};
+const iaGravar=l=>{try{localStorage.setItem(K_IA,JSON.stringify(l.slice(0,12)))}catch(e){}};
+function iaPrompt(m,assuntos,n,nivel){
+  const id=Math.random().toString(36).slice(2,6).toUpperCase();
+  const cod=Array.from({length:n},()=>shuffle(PALAVRAS.slice()).slice(0,4));
+  const niv=nivel?`todas no nível ${nivel} (${NV[nivel]})`:"misture os níveis 1 (fácil), 2 (médio), 3 (difícil) e 4 (profissional)";
+  const tabela=cod.map((w,i)=>`#${i+1}: A=${w[0]} B=${w[1]} C=${w[2]} D=${w[3]}`).join("\n");
+  const txt=`Você vai criar ${n} questões de múltipla escolha para um simulado de faculdade de Farmácia, em português do Brasil.
+
+Matéria: ${m}
+${assuntos?`Assuntos e conteúdo de base:\n${assuntos}\n`:""}
+Regras:
+- Cada questão tem exatamente 4 alternativas (A, B, C, D) e só uma correta.
+- Conteúdo correto e atual, no nível de graduação; ${niv}.
+- Varie a posição da resposta certa entre A, B, C e D.
+- A resposta certa NÃO pode ser escrita como letra. Use a TABELA DE CÓDIGOS abaixo: na linha "R:" escreva só a palavra que corresponde à letra certa daquela questão.
+- Não marque a alternativa certa de nenhum outro jeito (sem negrito, sem asterisco, sem comentários).
+- As explicações vão todas no final, depois da linha === EXPLICAÇÕES ===, sem citar a letra.
+- Responda SOMENTE com um único bloco de código no formato abaixo, sem nenhum texto antes ou depois.
+
+TABELA DE CÓDIGOS (use só para escrever as linhas R:)
+${tabela}
+
+FORMATO:
+\`\`\`
+PEDIDO: ${id}
+MATÉRIA: ${m}
+#1
+N: (nível de 1 a 4)
+P: (pergunta)
+A) ...
+B) ...
+C) ...
+D) ...
+R: (palavra da tabela)
+#2
+...
+=== EXPLICAÇÕES ===
+#1 E: (explicação curta)
+#2 E: ...
+\`\`\``;
+  const l=iaLer();l.unshift({id,m,cod,n,t:Date.now()});iaGravar(l);
+  return {id,txt};
+}
+function iaLerResposta(txt){
+  const linhas=txt.replace(/```[a-z]*/gi,"").split(/\r?\n/).map(s=>s.trim());
+  const pend=iaLer();let id=(txt.match(/PEDIDO\s*:\s*([A-Z0-9]{3,8})/i)||[])[1];
+  const ped=pend.find(p=>id&&p.id===id.toUpperCase())||(!id&&pend[0]);
+  if(!ped)return{erro:id?`Não achei o pedido ${id} neste navegador. Gere o prompt de novo aqui no site.`:"Não encontrei o código do pedido. Cole o bloco inteiro que a IA devolveu."};
+  const m=((txt.match(/MAT[ÉE]RIA\s*:\s*(.+)/i)||[])[1]||ped.m).trim().slice(0,80);
+  const qs={},exp={};let cur=null,emExp=false;
+  for(const l of linhas){let x;
+    if(/^=+\s*EXPLICA/i.test(l)){emExp=true;continue}
+    if(emExp){if(x=l.match(/^#\s*(\d+)\s*(?:E\s*:|:|-|\))?\s*(.+)/i))exp[+x[1]]=x[2].replace(/^E\s*:\s*/i,"");continue}
+    if(x=l.match(/^#\s*(\d+)\s*$/)){cur=qs[+x[1]]={alt:[]};continue}
+    if(!cur)continue;
+    if(x=l.match(/^N\s*:\s*(\d)/i))cur.n=Math.min(4,Math.max(1,+x[1]));
+    else if(x=l.match(/^P\s*:\s*(.+)/i))cur.p=x[1];
+    else if(x=l.match(/^([A-D])\s*[\)\.\-:]\s*(.+)/))cur.alt["ABCD".indexOf(x[1])]=x[2];
+    else if(x=l.match(/^R\s*:\s*(.+)/i))cur.r=norm(x[1]).replace(/[^a-z]/g,"");
+    else if(cur.p&&!cur.alt.length)cur.p+=" "+l;
+  }
+  const out=[];let ruins=0;
+  for(const k of Object.keys(qs)){const q=qs[k],w=ped.cod[+k-1];
+    let certa=w?w.indexOf(q.r):-1;
+    if(certa<0&&/^[a-d]$/.test(q.r||""))certa="abcd".indexOf(q.r);
+    if(!q.p||q.alt.filter(Boolean).length!==4||certa<0){ruins++;continue}
+    out.push({n:q.n||2,p:q.p,alt:q.alt,certa,exp:exp[+k]||"",ia:1});
+  }
+  return{m,out,ruins,id:ped.id};
+}
+P["criar-ia"]=()=>{
+  const minhas=Object.keys(dados.xq);
+  view.innerHTML=`<div class="head"><h1>Criar matéria com IA</h1><p>O site prepara um pedido para o ChatGPT (ou Gemini, Copilot...). A IA cria as questões e você cola de volta aqui. O gabarito vem em código: só o site sabe ler, então ninguém vê as respostas antes.</p></div>
+  <div class="ia">
+   <section class="glass pad ia-passo"><span class="ia-n">1</span><div><h3>O que você quer estudar?</h3>
+    <label class="ia-l">Matéria<input id="ia-m" list="ia-ml" maxlength="80" placeholder="Ex.: Farmacologia, Microbiologia, Bioquímica..."><datalist id="ia-ml">${D.map(d=>`<option value="${esc(d.nome)}">`).join("")}${minhas.map(k=>`<option value="${esc(nomeMat(k))}">`).join("")}</datalist></label>
+    <label class="ia-l">Assuntos ou resumo da aula <small>(opcional, mas deixa as questões mais certeiras)</small><textarea id="ia-a" rows="4" maxlength="6000" placeholder="Ex.: antibióticos betalactâmicos, mecanismo de ação, resistência bacteriana..."></textarea></label>
+    <div class="ia-linha"><label class="ia-l">Quantas questões<select id="ia-q">${[5,10,15,20,25,30].map(n=>`<option ${n===10?"selected":""}>${n}</option>`).join("")}</select></label>
+     <label class="ia-l">Nível<select id="ia-nv"><option value="0">Misturado</option>${[1,2,3,4].map(i=>`<option value="${i}">${NV[i]}</option>`).join("")}</select></label></div>
+    <button class="btn a" id="ia-gera">Gerar pedido para a IA</button><p class="note" id="ia-e1"></p></div></section>
+   <section class="glass pad ia-passo" id="ia-p2" aria-disabled="true"><span class="ia-n">2</span><div><h3>Cole o pedido na IA</h3>
+    <p class="soft">Copie o pedido, abra a IA que preferir, cole e envie. Ela vai devolver um bloco de código. <b>Copie o bloco sem ler</b> (use o botão de copiar do próprio bloco).</p>
+    <pre class="ia-prompt" id="ia-pr">O pedido aparece aqui depois do passo 1.</pre>
+    <div class="row"><button class="btn" id="ia-cp" disabled>Copiar pedido</button><a class="btn g" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir ChatGPT</a><a class="btn g" href="https://gemini.google.com/" target="_blank" rel="noopener">Abrir Gemini</a><a class="btn g" href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Abrir Copilot</a></div></div></section>
+   <section class="glass pad ia-passo"><span class="ia-n">3</span><div><h3>Cole aqui o que a IA respondeu</h3>
+    <textarea id="ia-r" rows="6" aria-label="Resposta da IA" placeholder="Cole aqui o bloco inteiro, começando em PEDIDO:"></textarea>
+    <div class="row"><button class="btn a" id="ia-add">Adicionar ao site</button></div><div id="ia-ok" aria-live="polite"></div></div></section>
+   <section class="glass pad"><h3>Suas matérias e questões</h3><div id="ia-minhas"></div></section>
+  </div>`;
+  const minhasHTML=()=>{const ks=Object.keys(dados.xq);$("#ia-minhas").innerHTML=ks.length?`<div class="ia-lista">${ks.map(k=>`<div class="ia-mat"><span><b>${esc(nomeMat(k))}</b><small>${dados.xq[k].length} questões${byId(k)?" · junto da disciplina":""}</small></span><button class="btn sm g" data-tr="${esc(k)}">Treinar</button><button class="del" data-ap="${esc(k)}" aria-label="Apagar ${esc(nomeMat(k))}">${ico("x")}</button></div>`).join("")}</div>`:`<p class="soft">Ainda nenhuma. As matérias que você criar com a IA aparecem aqui e no simulado.</p>`};
+  minhasHTML();
+  let prompt="";
+  $("#ia-gera").onclick=()=>{const m=$("#ia-m").value.trim();if(m.length<2){$("#ia-e1").textContent="Escreva o nome da matéria.";$("#ia-m").focus();return}$("#ia-e1").textContent="";
+    const r=iaPrompt(m,$("#ia-a").value.trim(),+$("#ia-q").value,+$("#ia-nv").value);prompt=r.txt;
+    $("#ia-pr").textContent=prompt;$("#ia-cp").disabled=false;$("#ia-p2").setAttribute("aria-disabled","false");$("#ia-p2").scrollIntoView({behavior:"smooth",block:"start"})};
+  $("#ia-cp").onclick=async()=>{try{await navigator.clipboard.writeText(prompt);$("#ia-cp").textContent="Copiado!"}catch(e){const s=getSelection(),rg=document.createRange();rg.selectNodeContents($("#ia-pr"));s.removeAllRanges();s.addRange(rg);$("#ia-cp").textContent="Selecionado: use Ctrl+C"}setTimeout(()=>$("#ia-cp").textContent="Copiar pedido",2200)};
+  $("#ia-add").onclick=()=>{const t=$("#ia-r").value;const ok=$("#ia-ok");if(t.trim().length<20){ok.innerHTML=`<p class="ia-msg ia-ruim">Cole a resposta da IA primeiro.</p>`;return}
+    const r=iaLerResposta(t);if(r.erro){ok.innerHTML=`<p class="ia-msg ia-ruim">${esc(r.erro)}</p>`;return}
+    if(!r.out.length){ok.innerHTML=`<p class="ia-msg ia-ruim">Não consegui ler nenhuma questão. Confira se colou o bloco inteiro, do PEDIDO até as explicações.</p>`;return}
+    const d=D.find(x=>norm(x.nome)===norm(r.m)),k=d?d.id:r.m;
+    dados.xq[k]=[...(dados.xq[k]||[]),...r.out];if(!dados.sel.includes(k))dados.sel.push(k);salvar();
+    iaGravar(iaLer().filter(p=>p.id!==r.id));$("#ia-r").value="";minhasHTML();
+    ok.innerHTML=`<div class="ia-msg ia-bom"><b>${r.out.length} questões de ${esc(nomeMat(k))} adicionadas!</b>${r.ruins?`<span>${r.ruins} vieram incompletas e ficaram de fora.</span>`:""}<button class="btn a sm" id="ia-jogar">Responder agora</button></div>`;
+    $("#ia-jogar").onclick=()=>{location.hash="simulado";iniciar(shuffle(r.out.map(q=>({...q,m:k}))).map(mix),dados.dif)}};
+  $("#ia-minhas").onclick=e=>{const tr=e.target.closest("[data-tr]"),ap=e.target.closest("[data-ap]");
+    if(tr){const k=tr.dataset.tr;location.hash="simulado";iniciar(shuffle(fixas(k).filter(q=>dados.xq[k].some(x=>x.p===q.p))).slice(0,20).map(mix),dados.dif)}
+    if(ap){const k=ap.dataset.ap;delete dados.xq[k];dados.sel=dados.sel.filter(x=>x!==k);salvar();minhasHTML()}};
+};
+
 function parse(txt){
   const out={},achar=s=>{const n=norm(s.trim());const d=D.find(d=>norm(d.nome)===n||d.id===n)||D.find(d=>Object.entries(NOME2ID).some(([k,v])=>v===d.id&&norm(k)===n));return d?d.id:s.trim().slice(0,80)};
   let m="Minhas questões",nv=2,img,q=null,erros=0;
@@ -399,7 +516,7 @@ function simRes(){
 function rota(){
   const h=location.hash.slice(1)||"inicio",d=byId(h);
   document.body.classList.remove("inexam");$("#more-m")?.classList.add("hide");$("#tmore-m")?.classList.add("hide");
-  const grupo=d?"disciplinas":["glossario","corpo","moleculas","anotacoes"].includes(h)?"mais":h;
+  const grupo=d?"disciplinas":["glossario","corpo","moleculas","anotacoes","criar-ia"].includes(h)?"mais":h;
   $$("[data-r]").forEach(a=>{if(a.dataset.r===grupo)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   view.replaceChildren();
   if(d)pDisc(d);else (P[h]||P.inicio)();
