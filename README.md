@@ -1,4 +1,4 @@
-# Estudos da Yaya
+# Estudos de Farmácia
 
 Site de estudos de Farmácia: revisão das disciplinas, simulados e ferramentas de apoio, em um lugar só.
 
@@ -17,6 +17,7 @@ Site de estudos de Farmácia: revisão das disciplinas, simulados e ferramentas 
 - **Agenda:** calendário de provas com contagem regressiva.
 - **Glossário**, **Corpo humano** e **Moléculas e tabela periódica** interativos.
 - **Anotações** livres.
+- Logo animada no cabeçalho (faíscas, gotas, bolhas e fórmulas ao passar o mouse ou tocar).
 - Tema claro e escuro, busca em todo o site, versão para celular.
 
 ## Arquivos

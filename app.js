@@ -411,5 +411,33 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
   let corre=false;const loop=()=>{ax+=(x-ax)*(calmo?1:.18);ay+=(y-ay)*(calmo?1:.18);ponto.style.transform=`translate3d(${x}px,${y}px,0)`;anel.style.transform=`translate3d(${ax}px,${ay}px,0)`;if(Math.abs(x-ax)+Math.abs(y-ay)>.3)requestAnimationFrame(loop);else corre=false};
   addEventListener("pointermove",()=>{if(!corre){corre=true;requestAnimationFrame(loop)}},{passive:true});
 }
+
+/* logo interativa: faíscas, gotas, bolhas e fórmulas */
+{const L=document.getElementById("logo"),fx=document.getElementById("fx");
+ const calmo=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const ems=[...L.querySelectorAll(".em")],pt=k=>{const e=ems.find(x=>x.dataset.em===k)||ems[0],r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+ const R=(a,b)=>a+Math.random()*(b-a),F=["H₂O","NaCl","OH⁻","pH 7","CO₂","mg/mL","C₆H₆","H⁺","O₂","mEq","Na⁺","K⁺"],CORES=["#fff","#ffd0df","#f6a8c2","#f29bb8"];
+ let vivos=0;
+ const solta=(cls,x,y,frames,ms,txt)=>{if(vivos>90)return;const d=document.createElement("i");d.className="p "+cls;if(txt)d.textContent=txt;d.style.left=x+"px";d.style.top=y+"px";
+  if(cls!=="formula")d.style.setProperty("--c",CORES[Math.random()*CORES.length|0]);fx.appendChild(d);vivos++;
+  const an=d.animate(frames,{duration:ms,easing:"cubic-bezier(.2,.7,.3,1)",fill:"forwards"});an.onfinish=()=>{d.remove();vivos--}};
+ const faisca=(x,y,forca=1)=>{const a=R(-Math.PI*.95,-Math.PI*.05),v=R(28,70)*forca,dx=Math.cos(a)*v,dy=Math.sin(a)*v,g=R(18,40),rot=a*180/Math.PI+90;
+  solta("faisca",x,y,[{transform:`translate(-50%,-50%) rotate(${rot}deg) scale(1)`,opacity:1},{transform:`translate(calc(-50% + ${dx*.7}px),calc(-50% + ${dy*.7}px)) rotate(${rot}deg) scale(.9)`,opacity:1,offset:.55},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy+g}px)) rotate(${rot+40}deg) scale(.2)`,opacity:0}],R(550,900))};
+ const estrela=(x,y)=>{const dx=R(-40,40),dy=R(-38,-8);solta("estrela",x,y,[{transform:"translate(-50%,-50%) scale(0) rotate(0)",opacity:1},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(1) rotate(90deg)`,opacity:1,offset:.5},{transform:`translate(calc(-50% + ${dx*1.2}px),calc(-50% + ${dy*1.2}px)) scale(0) rotate(180deg)`,opacity:0}],R(700,1000))};
+ const gota=(x,y,lado=1)=>{const dx=R(8,26)*lado,dy=R(40,70);solta("gota",x,y,[{transform:"translate(-50%,-50%) scale(.3)",opacity:0},{transform:`translate(calc(-50% + ${dx*.5}px),calc(-50% - 8px)) scale(1)`,opacity:1,offset:.25},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.8,1.2)`,opacity:0}],R(800,1100))};
+ const bolha=(x,y)=>{const dx=R(-14,14),dy=R(-50,-90),s=R(.5,1.3);solta("bolha",x+R(-6,6),y,[{transform:`translate(-50%,-50%) scale(${s*.3})`,opacity:0},{transform:`translate(calc(-50% + ${-dx}px),calc(-50% + ${dy*.5}px)) scale(${s})`,opacity:.9,offset:.4},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(${s*1.25})`,opacity:0}],R(1000,1500))};
+ const formula=(x,y)=>{const dx=R(-50,50),dy=R(-30,-60);solta("formula",x,y,[{transform:"translate(-50%,-50%) scale(.6)",opacity:0},{transform:`translate(calc(-50% + ${dx*.5}px),calc(-50% + ${dy*.5}px)) scale(1)`,opacity:1,offset:.35},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.9)`,opacity:0}],R(1300,1800),F[Math.random()*F.length|0])};
+ let tAtivo;const ativa=(ms=1800)=>{L.classList.add("ativo");clearTimeout(tAtivo);tAtivo=setTimeout(()=>L.classList.remove("ativo"),ms)};
+ const reinicia=c=>{L.classList.remove(c);void L.offsetWidth;L.classList.add(c)};
+ const entrada=()=>{ativa();if(calmo)return;const[fxx,fy]=pt("frasco");for(let i=0;i<10;i++)faisca(fxx,fy);for(let i=0;i<3;i++)bolha(fxx,fy+6);formula(fxx,fy);estrela(fxx,fy)};
+ const explosao=()=>{ativa(2400);reinicia("chacoalha");reinicia("despeja");if(calmo)return;const[fxx,fy]=pt("frasco"),[tx,ty]=pt("tubo");
+  for(let i=0;i<20;i++)setTimeout(()=>faisca(fxx,fy,1.3),i*18);for(let i=0;i<7;i++)setTimeout(()=>gota(tx,ty,1),180+i*70);
+  for(let i=0;i<6;i++)setTimeout(()=>bolha(fxx,fy+6),i*90);for(let i=0;i<3;i++)setTimeout(()=>formula(fxx,fy),i*160);for(let i=0;i<4;i++)setTimeout(()=>estrela(R(fxx-20,tx+10),fy+R(0,10)),i*110)};
+ let ult=0;
+ L.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")entrada()});
+ L.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||calmo)return;const n=performance.now();if(n-ult<85)return;ult=n;ativa();
+  const k=Math.random()<.65?"frasco":"tubo",[x,y]=pt(k);faisca(x,y,.8);if(Math.random()<.35)bolha(x,y+6);if(k==="tubo"&&Math.random()<.4)gota(x,y,1);if(Math.random()<.12)formula(x,y)});
+ L.addEventListener("pointerdown",explosao);
+ L.addEventListener("focus",()=>ativa(1200));}
 addEventListener("hashchange",rota);rota();
 }

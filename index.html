@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Estudos da Yaya</title>
+<title>Estudos de Farmácia</title>
 <meta name="claude:search" content="Site de estudos de Farmácia em português, com página inicial que reúne as disciplinas, o progresso, as próximas provas e uma busca. Cada disciplina tem resumos, esquema, flashcards, questões, anotações e calculadoras; há também simulado com níveis de dificuldade e cronômetro, agenda de provas, glossário, corpo humano interativo, moléculas e tabela periódica. Visual de vidro fosco discreto sobre fundo cinza neutro, com animações suaves, e funciona no celular.">
 <link rel="stylesheet" href="estilo.css">
 <script>try{var t=localStorage.getItem("estudos-yaya-tema");if(t){var R=document.documentElement;R.dataset.tema=t;R.style.setProperty("color-scheme",t,"important")}}catch(e){}</script>
@@ -11,16 +11,40 @@
 <body>
 <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="top"><nav class="glass" aria-label="Navegação">
- <a class="brand" href="#inicio"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg></i><span>Estudos da Yaya<small>Farmácia · revisão e simulados</small></span></a>
- <div class="hsearch"><label><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="hq" type="search" placeholder="Buscar: néfron, diluição, SUS..." autocomplete="off" aria-label="Buscar em todo o site"></label><div id="hres" class="results glass hide"></div></div>
- <button class="tema-b" id="tema-b" type="button" aria-label="Mudar para tema escuro"></button>
+ <div class="hl">
  <a class="nl" href="#inicio" data-r="inicio">Início</a>
  <a class="nl" href="#disciplinas" data-r="disciplinas">Disciplinas</a>
  <a class="nl" href="#simulado" data-r="simulado">Simulado</a>
  <a class="nl" href="#agenda" data-r="agenda">Agenda</a>
  <div class="more"><button class="nl" id="more-b" data-r="mais" aria-haspopup="true">Mais</button>
   <div class="menu glass hide" id="more-m"><a href="#glossario" data-ico="gloss">Glossário</a><a href="#corpo" data-ico="corpo">Corpo humano</a><a href="#moleculas" data-ico="atomo">Moléculas e tabela periódica</a><a href="#anotacoes" data-ico="nota">Anotações</a></div></div>
+ </div>
+ <a class="logo" href="#inicio" id="logo" aria-label="Estudos de Farmácia, página inicial">
+  <svg class="lm" viewBox="0 0 72 58" aria-hidden="true">
+   <defs><clipPath id="lg-in"><path d="M27.6 7.5v14.6L14.4 46.4a3.2 3.2 0 0 0 2.8 4.8h25.6a3.2 3.2 0 0 0 2.8-4.8L32.4 22.1V7.5Z"/></clipPath>
+   <clipPath id="lg-tb"><rect x="54.6" y="12" width="7.8" height="30" rx="3.9"/></clipPath>
+   <radialGradient id="lg-gl"><stop offset="0" stop-color="#f6a8c2" stop-opacity=".55"/><stop offset="1" stop-color="#f6a8c2" stop-opacity="0"/></radialGradient>
+   <linearGradient id="lg-lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd0df"/><stop offset="1" stop-color="#e8789f"/></linearGradient></defs>
+   <circle class="lm-glow" cx="30" cy="38" r="28" fill="url(#lg-gl)"/>
+   <g class="lm-frasco">
+    <g clip-path="url(#lg-in)"><g class="lm-liq"><path class="lm-onda" fill="url(#lg-lq)" d="M-20 34q5-3 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0V60H-20Z"/></g>
+     <g class="lm-bol"><circle cx="24" cy="47" r="1.6"/><circle cx="31" cy="44" r="1.1"/><circle cx="35.5" cy="48" r="1.8"/><circle cx="28" cy="50" r="1"/></g></g>
+    <path class="lm-vidro" d="M25.5 6.5h9M27.6 6.5v15.6L14.4 46.4a3.2 3.2 0 0 0 2.8 4.8h25.6a3.2 3.2 0 0 0 2.8-4.8L32.4 22.1V6.5"/>
+    <path class="lm-reflexo" d="M19.5 44.5 26 32.5"/>
+    <circle class="em" data-em="frasco" cx="30" cy="5" r=".1"/></g>
+   <g class="lm-tubo">
+    <g clip-path="url(#lg-tb)"><rect class="lm-tliq" x="50" y="27" width="16" height="20" fill="#fbe3ec"/></g>
+    <rect class="lm-vidro" x="54.6" y="12" width="7.8" height="30" rx="3.9"/><path class="lm-vidro" d="M53.2 12h10.6"/>
+    <circle class="em" data-em="tubo" cx="58.5" cy="10.5" r=".1"/></g>
+   <g class="lm-cint"><path d="M8 14l1.2 2.8L12 18l-2.8 1.2L8 22l-1.2-2.8L4 18l2.8-1.2Z"/><path d="M46 3l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8Z"/></g>
+  </svg>
+  <span class="lw"><small>Estudos de</small><b><span style="--i:0">F</span><span style="--i:1">a</span><span style="--i:2">r</span><span style="--i:3">m</span><span style="--i:4">á</span><span style="--i:5">c</span><span style="--i:6">i</span><span style="--i:7">a</span></b></span></a>
+ <div class="hr">
+ <div class="hsearch"><label><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="hq" type="search" placeholder="Buscar: néfron, diluição, SUS..." autocomplete="off" aria-label="Buscar em todo o site"></label><div id="hres" class="results glass hide"></div></div>
+ <button class="tema-b" id="tema-b" type="button" aria-label="Mudar para tema escuro"></button>
+ </div>
 </nav></header>
+<div id="fx" aria-hidden="true"></div>
 
 <main class="wrap" id="view" aria-live="polite"><p class="soft" style="padding:40px 0">Carregando...</p></main>
 
