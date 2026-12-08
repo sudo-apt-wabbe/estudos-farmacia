@@ -70,7 +70,7 @@ P.inicio=()=>{
   const tot=D.reduce((a,d)=>a+topicos(d).length,0),ok=D.reduce((a,d)=>a+topicos(d).filter(t=>feito[t.k]).length,0),p=tot?Math.round(ok/tot*100):0;
   const last=dados.last,menor=[...D].sort((a,b)=>pct(a)-pct(b))[0],prx=proximos()[0],ult=dados.hist[0];
   const nCards=D.reduce((a,d)=>a+cartoes(d).length,0),nQ=D.reduce((a,d)=>a+fixas(d.id).length,0);
-  view.innerHTML=`<div class="ola"><h1>${saud}, Yaya.</h1><p>Escolha por onde começar. Tudo de Farmácia está aqui.</p></div>
+  view.innerHTML=`<div class="ola"><h1>${saud}, ${esc((window.CONTA&&CONTA.nome())||"Yaya")}.</h1><p>Escolha por onde começar. Tudo de Farmácia está aqui.</p></div>
   <div class="banners">
    <a class="banner banner-p glass" href="#${esc(last?last.r:menor.id)}" id="cont"><div><span class="etq">${last?"Continuar de onde parei":"Sugestão para começar"}</span><h1>${esc(last?last.l:menor.nome)}</h1><p>${esc(last?last.s:"É a disciplina com menos assuntos revisados.")}</p>
     <div class="bprog"><span>Progresso geral</span><span class="bar"><i data-w="${p}"></i></span><b style="color:#fff">${p}%</b></div><span class="bbtn">Continuar ${ico("seta")}</span></div><span class="bnum" aria-hidden="true">${p}%</span></a>
@@ -447,5 +447,20 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
  L.addEventListener("click",e=>{const agora=performance.now();if(agora-t0>1200)n=0;t0=agora;n++;
   if(n===3)aviso("Hmm... mais 2!");if(n===4)aviso("Quase... mais 1!");
   if(n>=5){n=0;e.preventDefault();location.hash="laboratorio"}});}
+/* sair da conta */
+document.addEventListener("click",e=>{const s=e.target.closest("[data-sair]");if(s){e.preventDefault();$("#more-m")?.classList.add("hide");$("#tmore-m")?.classList.add("hide");window.CONTA&&CONTA.sair()}});
+/* rodinha do mouse rola na horizontal as áreas que só rolam para o lado */
+addEventListener("wheel",e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+ let el=e.target instanceof Element?e.target:null;
+ while(el&&el!==document.body){const cs=getComputedStyle(el);
+  if(/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+1){
+   const vert=/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+1;if(vert)return;
+   const d=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*el.clientWidth:e.deltaY;
+   const max=el.scrollWidth-el.clientWidth;
+   if((d<0&&el.scrollLeft<=0)||(d>0&&el.scrollLeft>=max-1))return; // chegou no fim: deixa a página rolar
+   e.preventDefault();
+   if(cs.scrollSnapType&&cs.scrollSnapType!=="none"){const ag=performance.now();if(ag-(el._roda||0)>320){el._roda=ag;const f=el.firstElementChild;el.scrollBy({left:Math.sign(d)*((f?f.getBoundingClientRect().width:el.clientWidth*.8)+12),behavior:"smooth"})}}
+   else el.scrollLeft+=d;return}
+  el=el.parentElement}},{passive:false});
 addEventListener("hashchange",rota);rota();
 }
