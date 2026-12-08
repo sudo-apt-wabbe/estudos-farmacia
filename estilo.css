@@ -514,3 +514,6 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--soft)}
  .lm{width:46px;height:38px}.lw b{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){.logo *{animation:none!important;transition:none!important}}
+/* atalhos: faixa vai até as bordas da tela para a sombra não ser cortada */
+.circulos{margin:-22px calc(50% - 50vw) -6px;padding:22px calc(50vw - 50% + 2px) 34px;scroll-padding-inline:calc(50vw - 50%);scrollbar-width:none;background:none}
+.circulos::-webkit-scrollbar{display:none}
