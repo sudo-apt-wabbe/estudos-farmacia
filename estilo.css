@@ -514,6 +514,25 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--soft)}
  .lm{width:46px;height:38px}.lw b{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){.logo *{animation:none!important;transition:none!important}}
-/* atalhos: faixa vai até as bordas da tela para a sombra não ser cortada */
-.circulos{margin:-22px calc(50% - 50vw) -6px;padding:22px calc(50vw - 50% + 2px) 34px;scroll-padding-inline:calc(50vw - 50%);scrollbar-width:none;background:none}
-.circulos::-webkit-scrollbar{display:none}
+/* atalhos: grade que se ajusta à largura da tela, sem rolagem, sombra livre */
+.circulos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;overflow:visible;margin:0 0 14px;padding:4px 0 16px}
+.circ{min-width:0;flex:initial}
+@media (max-width:700px){.circulos{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.circ{padding:14px 6px 10px;font-size:12.5px;text-align:center}}
+
+/* minigame Pega-Átomo */
+.egg-dica{position:fixed;z-index:80;translate:-50% 0;padding:6px 12px;border-radius:99px;background:rgb(20 20 20/.9);color:#ffd0df;font-size:13px;font-weight:600;pointer-events:none;opacity:0}
+.egg-dica.vis{animation:egg-d 1.4s var(--mola-suave)}
+@keyframes egg-d{0%{opacity:0;transform:translateY(-6px) scale(.9)}15%,70%{opacity:1;transform:none}100%{opacity:0}}
+.egg-on{overflow:hidden}
+.egg{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:14px;background:rgb(10 10 10/.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.egg-box{animation:pop .35s var(--mola-suave)}
+.egg-box{width:min(560px,100%);height:min(760px,100%);display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:22px;background:rgb(24 23 25/.96);color:#ededeb;border:1px solid rgb(255 255 255/.08);box-shadow:0 30px 80px rgb(0 0 0/.5)}
+.egg-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.egg-top b{font-size:20px;display:block}.egg-top small{color:#a9a6a2;font-size:13px}
+.egg-x{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;border:1px solid rgb(255 255 255/.1);background:rgb(255 255 255/.06);color:#ededeb;cursor:pointer}
+.egg-area{position:relative;flex:1;min-height:0;border-radius:16px;overflow:hidden;touch-action:none}
+.egg-area canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:none}
+.egg-tela{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;padding:24px;text-align:center;background:rgb(15 14 16/.72)}
+.egg-tela h3{font-size:26px;margin:0;color:#ffd0df}.egg-tela p{margin:0;max-width:34ch;color:#d6d3cf}.egg-tela .btn{margin-top:12px}
+.egg-rec{font-size:14px}
+.egg-aj{margin:0;text-align:center;font-size:12px;color:#8f8c88}

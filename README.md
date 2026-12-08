@@ -18,6 +18,7 @@ Site de estudos de Farmácia: revisão das disciplinas, simulados e ferramentas 
 - **Glossário**, **Corpo humano** e **Moléculas e tabela periódica** interativos.
 - **Anotações** livres.
 - Logo animada no cabeçalho (faíscas, gotas, bolhas e fórmulas ao passar o mouse ou tocar).
+- Segredo: clique 10 vezes seguidas na logo para abrir o minigame Pega-Átomo.
 - Tema claro e escuro, busca em todo o site, versão para celular.
 
 ## Arquivos

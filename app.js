@@ -439,5 +439,82 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
   const k=Math.random()<.65?"frasco":"tubo",[x,y]=pt(k);faisca(x,y,.8);if(Math.random()<.35)bolha(x,y+6);if(k==="tubo"&&Math.random()<.4)gota(x,y,1);if(Math.random()<.12)formula(x,y)});
  L.addEventListener("pointerdown",explosao);
  L.addEventListener("focus",()=>ativa(1200));}
+
+/* minigame escondido: 10 cliques na logo -> "Pega-Átomo" */
+{const L=document.getElementById("logo");let n=0,t0=0,dica=null;
+ const aviso=txt=>{if(!dica){dica=document.createElement("div");dica.className="egg-dica";document.body.appendChild(dica)}const r=L.getBoundingClientRect();dica.textContent=txt;dica.style.left=(r.left+r.width/2)+"px";dica.style.top=(r.bottom+8)+"px";dica.classList.remove("vis");void dica.offsetWidth;dica.classList.add("vis")};
+ L.addEventListener("click",e=>{const agora=performance.now();if(agora-t0>1600)n=0;t0=agora;n++;
+  if(n>=4&&n<10)aviso(n>=7?`Quase... mais ${10-n}!`:"Hmm, continue clicando...");
+  if(n>=10){n=0;e.preventDefault();abrirJogo()}});
+ const EL={H:{c:"#f4f4f2",t:"#222"},O:{c:"#f2708f",t:"#fff"},C:{c:"#4a4a4a",t:"#fff"},N:{c:"#6f8df2",t:"#fff"},Na:{c:"#b07cf0",t:"#fff"},Cl:{c:"#5fc48a",t:"#fff"}};
+ const MOL=[{f:"H₂O",n:{H:2,O:1},d:"Água: o solvente da maioria dos medicamentos líquidos."},{f:"O₂",n:{O:2},d:"Oxigênio: transportado no sangue pela hemoglobina."},
+  {f:"NaCl",n:{Na:1,Cl:1},d:"Cloreto de sódio: base do soro fisiológico 0,9%."},{f:"HCl",n:{H:1,Cl:1},d:"Ácido clorídrico: o ácido do suco gástrico."},
+  {f:"CO₂",n:{C:1,O:2},d:"Gás carbônico: eliminado na expiração."},{f:"NH₃",n:{N:1,H:3},d:"Amônia: o fígado a transforma em ureia."},
+  {f:"CH₄",n:{C:1,H:4},d:"Metano: o hidrocarboneto mais simples."},{f:"NaHCO₃",n:{Na:1,H:1,C:1,O:3},d:"Bicarbonato de sódio: um antiácido clássico."}];
+ const KEY="estudos-yaya-jogo";let melhor=0;try{melhor=+localStorage.getItem(KEY)||0}catch(e){}
+ let ov,cv,cx,W,H,dpr,raf,S;
+ function abrirJogo(){if(ov)return;ov=document.createElement("div");ov.className="egg";ov.setAttribute("role","dialog");ov.setAttribute("aria-label","Minigame Pega-Átomo");
+  ov.innerHTML=`<div class="egg-box"><div class="egg-top"><div><b>Pega-Átomo</b><small>Monte a molécula pegando os átomos certos com o béquer.</small></div><button class="egg-x" aria-label="Fechar jogo">${ico("x")}</button></div><div class="egg-area"><canvas></canvas><div class="egg-tela"></div></div><p class="egg-aj">Mouse ou dedo: arraste o béquer · Teclado: ← → · Esc: sair</p></div>`;
+  document.body.appendChild(ov);document.body.classList.add("egg-on");cv=ov.querySelector("canvas");cx=cv.getContext("2d");
+  ov.querySelector(".egg-x").onclick=fechar;ov.addEventListener("click",e=>{if(e.target===ov)fechar()});
+  addEventListener("keydown",tecla);addEventListener("keyup",tecla);addEventListener("resize",medir);
+  cv.addEventListener("pointerdown",mover);cv.addEventListener("pointermove",mover);medir();menu()}
+ function fechar(){cancelAnimationFrame(raf);removeEventListener("keydown",tecla);removeEventListener("keyup",tecla);removeEventListener("resize",medir);ov.remove();ov=null;S=null;document.body.classList.remove("egg-on")}
+ function medir(){const r=cv.parentElement.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);if(S)S.px=Math.min(S.px,W-40)}
+ const tela=html=>{const t=ov.querySelector(".egg-tela");t.innerHTML=html;t.classList.toggle("hide",!html);const b=t.querySelector("button");if(b){b.onclick=comecar;b.focus()}};
+ function menu(){S=null;desenhaFundo();tela(`<h3>Laboratório pronto!</h3><p>Pegue só os átomos que a molécula pede. Átomo errado ou frasco tóxico tira uma vida.</p><p class="egg-rec">Recorde: <b>${melhor}</b></p><button class="btn a">Começar</button>`)}
+ function comecar(){tela("");S={px:W/2,vx:0,esq:0,dir:0,itens:[],parts:[],pts:0,vidas:3,nivel:0,mol:null,tem:{},spawn:0,vel:1,msg:"",msgT:0,tremor:0,t:performance.now()};novaMol();cancelAnimationFrame(raf);raf=requestAnimationFrame(passo)}
+ function novaMol(){const lim=Math.min(MOL.length,3+S.nivel);S.mol=MOL[Math.random()*lim|0];S.tem={}}
+ function falta(){const f={};for(const k in S.mol.n){const r=S.mol.n[k]-(S.tem[k]||0);if(r>0)f[k]=r}return f}
+ function tecla(e){if(e.key==="Escape"){fechar();return}if(!S)return;const d=e.type==="keydown";if(e.key==="ArrowLeft"||e.key==="a"){S.esq=d;e.preventDefault()}if(e.key==="ArrowRight"||e.key==="d"){S.dir=d;e.preventDefault()}}
+ function mover(e){if(!S)return;const r=cv.getBoundingClientRect();S.alvo=e.clientX-r.left}
+ function cria(){const f=falta(),ks=Object.keys(f),todos=Object.keys(EL);let tipo,s;
+  const x=20+Math.random()*(W-40);if(Math.random()<.12+S.nivel*.01){S.itens.push({x,y:-20,tox:1,v:(70+Math.random()*40)*S.vel});return}
+  s=Math.random()<.6&&ks.length?ks[Math.random()*ks.length|0]:todos[Math.random()*todos.length|0];S.itens.push({x,y:-20,s,v:(60+Math.random()*50)*S.vel,rot:Math.random()*6})}
+ function estoura(x,y,cor,n=14){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=60+Math.random()*160;S.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,v:1,c:cor})}}
+ function aviso2(t){S.msg=t;S.msgT=2.6}
+ function passo(agora){if(!S)return;const dt=Math.min(.05,(agora-S.t)/1000);S.t=agora;
+  // béquer
+  if(S.alvo!=null){S.px+=(S.alvo-S.px)*Math.min(1,dt*14)}S.px+=((S.dir?1:0)-(S.esq?1:0))*420*dt;S.px=Math.max(36,Math.min(W-36,S.px));
+  S.spawn-=dt;if(S.spawn<=0){cria();S.spawn=Math.max(.38,1.05-S.nivel*.07)}
+  const by=H-46;
+  for(const it of S.itens){it.y+=it.v*dt;if(it.rot!=null)it.rot+=dt;
+   if(!it.fim&&it.y>by-14&&it.y<by+16&&Math.abs(it.x-S.px)<38){it.fim=1;
+    if(it.tox){S.vidas--;S.tremor=.35;estoura(it.x,by,"#8be04e",20);aviso2("Frasco tóxico! −1 vida")}
+    else{const f=falta();if(f[it.s]){S.tem[it.s]=(S.tem[it.s]||0)+1;S.pts+=10;estoura(it.x,by,EL[it.s].c,10);
+      if(!Object.keys(falta()).length){S.pts+=50+S.nivel*10;estoura(S.px,by-20,"#f6a8c2",40);aviso2(S.mol.f+" pronto! "+S.mol.d);S.nivel++;S.vel=1+S.nivel*.12;novaMol()}}
+     else{S.vidas--;S.tremor=.35;estoura(it.x,by,"#e06a5d",16);aviso2(it.s+" não entra em "+S.mol.f+". −1 vida")}}}}
+  S.itens=S.itens.filter(i=>!i.fim&&i.y<H+30);
+  for(const p of S.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=380*dt;p.v-=dt*1.4}S.parts=S.parts.filter(p=>p.v>0);
+  S.msgT-=dt;S.tremor=Math.max(0,S.tremor-dt);
+  desenha();
+  if(S.vidas<=0){const novo=S.pts>melhor;if(novo){melhor=S.pts;try{localStorage.setItem(KEY,melhor)}catch(e){}}
+   const p=S.pts,nv=S.nivel;S=null;tela(`<h3>${novo?"Novo recorde!":"Fim de jogo"}</h3><p>Você fez <b>${p}</b> pontos e montou <b>${nv}</b> ${nv===1?"molécula":"moléculas"}.</p><p class="egg-rec">Recorde: <b>${melhor}</b></p><button class="btn a">Jogar de novo</button>`);return}
+  raf=requestAnimationFrame(passo)}
+ function desenhaFundo(){const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#1b1a1d");g.addColorStop(1,"#2a2326");cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  cx.strokeStyle="rgba(255,255,255,.05)";cx.lineWidth=1;for(let x=0;x<W;x+=32){cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.stroke()}for(let y=0;y<H;y+=32){cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke()}
+  cx.fillStyle="rgba(255,255,255,.08)";cx.fillRect(0,H-18,W,18)}
+ function atomo(x,y,s,r=17){const e=EL[s];const g=cx.createRadialGradient(x-r*.35,y-r*.4,2,x,y,r);g.addColorStop(0,"#fff");g.addColorStop(.25,e.c);g.addColorStop(1,e.c);
+  cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.strokeStyle="rgba(0,0,0,.25)";cx.lineWidth=1.5;cx.stroke();
+  cx.fillStyle=e.t;cx.font=`700 ${s.length>1?12:14}px system-ui,sans-serif`;cx.textAlign="center";cx.textBaseline="middle";cx.fillText(s,x,y+1)}
+ function toxico(x,y){cx.save();cx.translate(x,y);cx.fillStyle="#8be04e";cx.strokeStyle="#e8f5dc";cx.lineWidth=2;
+  cx.beginPath();cx.moveTo(-5,-16);cx.lineTo(5,-16);cx.lineTo(5,-6);cx.lineTo(13,10);cx.quadraticCurveTo(14,16,8,16);cx.lineTo(-8,16);cx.quadraticCurveTo(-14,16,-13,10);cx.lineTo(-5,-6);cx.closePath();cx.fill();cx.stroke();
+  cx.fillStyle="#1b1a1d";cx.font="700 13px system-ui";cx.textAlign="center";cx.textBaseline="middle";cx.fillText("☓",0,6);cx.restore()}
+ function desenha(){cx.save();if(S.tremor)cx.translate((Math.random()-.5)*10*S.tremor/.35,0);desenhaFundo();
+  for(const it of S.itens){if(it.tox)toxico(it.x,it.y);else atomo(it.x,it.y,it.s)}
+  // béquer com o líquido enchendo
+  const bx=S.px,by=H-46,tot=Object.values(S.mol.n).reduce((a,b)=>a+b,0),fe=Object.values(S.tem).reduce((a,b)=>a+b,0),nv=fe/tot;
+  cx.fillStyle="rgba(246,168,194,.85)";const lh=30*nv;cx.fillRect(bx-27,by+14-lh,54,lh);
+  cx.strokeStyle="#f3f1ee";cx.lineWidth=3;cx.lineJoin="round";cx.beginPath();cx.moveTo(bx-34,by-18);cx.lineTo(bx-28,by-14);cx.lineTo(bx-28,by+16);cx.lineTo(bx+28,by+16);cx.lineTo(bx+28,by-18);cx.stroke();
+  cx.lineWidth=1.5;cx.strokeStyle="rgba(255,255,255,.4)";for(let i=0;i<3;i++){cx.beginPath();cx.moveTo(bx+16,by-6+i*8);cx.lineTo(bx+26,by-6+i*8);cx.stroke()}
+  for(const p of S.parts){cx.globalAlpha=Math.max(0,p.v);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,3,0,7);cx.fill()}cx.globalAlpha=1;
+  // painel
+  cx.fillStyle="rgba(0,0,0,.35)";cx.fillRect(0,0,W,54);cx.fillStyle="#fff";cx.textAlign="left";cx.textBaseline="middle";
+  cx.font="600 11px system-ui";cx.fillStyle="#b9b6b2";cx.fillText("MONTE",14,16);cx.font="800 22px system-ui";cx.fillStyle="#ffd0df";cx.fillText(S.mol.f,14,37);
+  let x=14+cx.measureText(S.mol.f).width+16;for(const k in S.mol.n){for(let i=0;i<S.mol.n[k];i++){cx.globalAlpha=i<(S.tem[k]||0)?1:.25;atomo(x+10,32,k,10);x+=24}}cx.globalAlpha=1;
+  cx.textAlign="right";cx.font="700 18px system-ui";cx.fillStyle="#fff";cx.fillText(S.pts+" pts",W-14,22);cx.font="15px system-ui";cx.fillStyle="#f2708f";cx.fillText("♥".repeat(Math.max(0,S.vidas))+"♡".repeat(3-Math.max(0,S.vidas)),W-14,42);
+  if(S.msgT>0){cx.globalAlpha=Math.min(1,S.msgT);cx.font="600 13px system-ui";cx.textAlign="center";const tw=Math.min(W-24,cx.measureText(S.msg).width+24);cx.fillStyle="rgba(0,0,0,.6)";cx.fillRect(W/2-tw/2,64,tw,28);cx.fillStyle="#fff";cx.fillText(S.msg,W/2,78,W-36);cx.globalAlpha=1}
+  cx.restore()}
+}
 addEventListener("hashchange",rota);rota();
 }
