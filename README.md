@@ -1,1 +1,39 @@
-# yaya-simulado
+# Estudos da Yaya
+
+Site de estudos de Farmácia: revisão das disciplinas, simulados e ferramentas de apoio, em um lugar só.
+
+## O que tem no site
+
+- **Início:** sugestão do que estudar, progresso geral, próxima prova e atalhos.
+- **Disciplinas:** cada uma com resumos, esquema, flashcards, questões, anotações e (em Cálculos farmacêuticos) calculadoras.
+  - Estágio em Atenção Básica
+  - Psicologia aplicada à saúde
+  - Projeto Integrador: Práticas Integrativas em Saúde
+  - Cálculos farmacêuticos
+  - Química geral
+  - Embriologia e histologia
+  - Fisiologia humana
+- **Simulado:** questões com 4 níveis (Fácil ao Profissional), cronômetro, gabarito comentado e questões com números sorteados. Dá para importar questões próprias.
+- **Agenda:** calendário de provas com contagem regressiva.
+- **Glossário**, **Corpo humano** e **Moléculas e tabela periódica** interativos.
+- **Anotações** livres.
+- Tema claro e escuro, busca em todo o site, versão para celular.
+
+## Arquivos
+
+| Arquivo | Para que serve |
+|---|---|
+| `index.html` | Estrutura da página (cabeçalho, menu, barra do celular) |
+| `estilo.css` | Visual: cores, vidro, animações, temas |
+| `conteudo.js` | Conteúdo: disciplinas, questões, glossário, figuras, tabela periódica |
+| `app.js` | Funcionamento: páginas, simulado, busca, agenda, tema |
+
+Para mudar o conteúdo (resumos, questões, termos), edite o `conteudo.js`.
+
+## Como abrir
+
+Baixe os arquivos e abra o `index.html` no navegador. Não precisa instalar nada.
+
+Progresso, anotações e agenda ficam salvos no navegador de quem usa (localStorage), não no servidor.
+
+> Material de revisão. Confira sempre com as aulas e o material dos professores.

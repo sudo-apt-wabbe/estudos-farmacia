@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estudos da Yaya</title>
+<meta name="claude:search" content="Site de estudos de Farmácia em português, com página inicial que reúne as disciplinas, o progresso, as próximas provas e uma busca. Cada disciplina tem resumos, esquema, flashcards, questões, anotações e calculadoras; há também simulado com níveis de dificuldade e cronômetro, agenda de provas, glossário, corpo humano interativo, moléculas e tabela periódica. Visual de vidro fosco discreto sobre fundo cinza neutro, com animações suaves, e funciona no celular.">
+<link rel="stylesheet" href="estilo.css">
+<script>try{var t=localStorage.getItem("estudos-yaya-tema");if(t){var R=document.documentElement;R.dataset.tema=t;R.style.setProperty("color-scheme",t,"important")}}catch(e){}</script>
+</head>
+<body>
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top"><nav class="glass" aria-label="Navegação">
+ <a class="brand" href="#inicio"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg></i><span>Estudos da Yaya<small>Farmácia · revisão e simulados</small></span></a>
+ <div class="hsearch"><label><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="hq" type="search" placeholder="Buscar: néfron, diluição, SUS..." autocomplete="off" aria-label="Buscar em todo o site"></label><div id="hres" class="results glass hide"></div></div>
+ <button class="tema-b" id="tema-b" type="button" aria-label="Mudar para tema escuro"></button>
+ <a class="nl" href="#inicio" data-r="inicio">Início</a>
+ <a class="nl" href="#disciplinas" data-r="disciplinas">Disciplinas</a>
+ <a class="nl" href="#simulado" data-r="simulado">Simulado</a>
+ <a class="nl" href="#agenda" data-r="agenda">Agenda</a>
+ <div class="more"><button class="nl" id="more-b" data-r="mais" aria-haspopup="true">Mais</button>
+  <div class="menu glass hide" id="more-m"><a href="#glossario" data-ico="gloss">Glossário</a><a href="#corpo" data-ico="corpo">Corpo humano</a><a href="#moleculas" data-ico="atomo">Moléculas e tabela periódica</a><a href="#anotacoes" data-ico="nota">Anotações</a></div></div>
+</nav></header>
+
+<main class="wrap" id="view" aria-live="polite"><p class="soft" style="padding:40px 0">Carregando...</p></main>
+
+<footer class="wrap"><p class="note">Resumos e questões para revisão. Confira sempre com o material e as aulas dos professores, que é o que cai na prova. Progresso, anotações e agenda ficam salvos só neste navegador.</p></footer>
+
+<nav class="tabbar glass" aria-label="Navegação">
+ <a href="#inicio" data-r="inicio" data-ico="inicio">Início</a>
+ <a href="#disciplinas" data-r="disciplinas" data-ico="livro">Disciplinas</a>
+ <a href="#simulado" data-r="simulado" data-ico="prova">Simulado</a>
+ <a href="#agenda" data-r="agenda" data-ico="agenda">Agenda</a>
+ <div class="more" style="flex:1;display:flex"><button id="tmore-b" data-r="mais" data-ico="mais" aria-haspopup="true">Mais</button>
+  <div class="menu glass hide" id="tmore-m"><a href="#glossario">Glossário</a><a href="#corpo">Corpo humano</a><a href="#moleculas">Moléculas e tabela</a><a href="#anotacoes">Anotações</a></div></div>
+</nav>
+
+<dialog id="confirm"><h3>Entregar a prova?</h3><p id="ct" class="soft" style="margin-top:8px"></p><div class="row" style="margin-top:14px"><button class="btn a" id="cy">Entregar</button><button class="btn g" id="cn">Voltar</button></div></dialog>
+
+<script src="conteudo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
