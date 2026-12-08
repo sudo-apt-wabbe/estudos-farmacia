@@ -345,7 +345,8 @@ const fsz = p => p.length <= 2 ? 22 : p.length <= 4 ? 18 : p.length <= 7 ? 14 : 
 
 function render(view, h) {
   esc = h.esc; ico = h.ico;
-  view.innerHTML = `<div class="head"><h1>Laboratório de Misturas</h1><p>Arraste um item da lista para a bancada e solte um em cima do outro para misturar. No celular, toque em dois itens da bancada. Cada descoberta vai para o livro.</p></div>
+  try { localStorage.setItem("estudos-yaya-lab-on", "1"); } catch (e) {}
+  view.innerHTML = `${h.embutido ? "" : `<div class="head"><h1>Laboratório de Misturas</h1><p>Arraste um item da lista para a bancada e solte um em cima do outro para misturar. No celular, toque em dois itens da bancada. Cada descoberta vai para o livro.</p></div>`}
   <div class="lab">
     <section class="lab-mesa glass" id="mesa" aria-label="Bancada">
       <div class="lab-ferr"><button class="btn sm g" id="lb-limpa">Limpar bancada</button><button class="btn sm g" id="lb-dica">Me dá uma pista</button><button class="btn sm a" id="lb-livro">${ico("livro")} Livro <b id="lb-nlivro"></b></button></div>
@@ -470,6 +471,7 @@ function render(view, h) {
     if (arr.el) { const r = arr.el.getBoundingClientRect(); arr.dx = cx - (r.left + r.width / 2); arr.dy = cy - (r.top + r.height / 2); }
   }
   function move(e) {
+    if (!mesa.isConnected) { removeEventListener("pointermove", move); removeEventListener("pointerup", solta); return; }
     if (!arr || e.pointerId !== arr.id) return;
     const dx = e.clientX - arr.x0, dy = e.clientY - arr.y0;
     if (!arr.mov && Math.hypot(dx, dy) < 6) return;
@@ -585,5 +587,6 @@ function render(view, h) {
   if (D.o.length <= INICIO.length) { const r = mesa.getBoundingClientRect(); poe("H", r.width * .32, r.height * .45); poe("O", r.width * .62, r.height * .45); }
 }
 
-return { render, total: TOTAL, misturar, BANCO };
+const liberado = () => { try { return localStorage.getItem("estudos-yaya-lab-on") === "1"; } catch (e) { return false; } };
+return { render, liberado, total: TOTAL, misturar, BANCO };
 })();

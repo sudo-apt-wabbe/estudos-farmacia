@@ -86,7 +86,9 @@ P.inicio=()=>{
    <div>${ico("prova")}<span><b>${nQ}+</b><span>questões no simulado</span></span></div></div>
   <div class="circulos">${[["simulado","prova","Simulado"],["agenda","agenda","Agenda"],["glossario","gloss","Glossário"],["corpo","corpo","Corpo humano"],["moleculas","atomo","Moléculas"],["anotacoes","nota","Anotações"]].map(t=>`<a class="circ glass" href="#${t[0]}">${ico(t[1])}${t[2]}</a>`).join("")}</div>
   <div class="sec"><h2>Disciplinas</h2><a class="btn g sm" href="#disciplinas">Ver todas</a></div>
-  <div class="grid st">${D.map(cardDisc).join("")}</div>`;
+  <div class="grid st">${D.map(cardDisc).join("")}</div>
+  ${window.LAB&&LAB.liberado()?`<section class="lab-home" id="lab-home"><div class="sec"><h2>${ico("frasco")} Laboratório de Misturas</h2><span class="lab-segredo">Segredo desbloqueado</span></div><p class="soft" style="margin:-6px 0 14px">Arraste um item sobre o outro para misturar. No celular, toque em dois itens da bancada.</p><div id="lab-box"></div></section>`:""}`;
+  if($("#lab-box"))LAB.render($("#lab-box"),{esc,ico,embutido:true});
   if(last)$("#cont").onclick=e=>{if(last.go){e.preventDefault();ir(last.go)}};
   feedback();
   animar();
@@ -520,7 +522,7 @@ function rota(){
   $$("[data-r]").forEach(a=>{if(a.dataset.r===grupo)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   view.replaceChildren();
   if(d)pDisc(d);else (P[h]||P.inicio)();
-  window.scrollTo({top:0});
+  if(window.__irLab&&$("#lab-home")){window.__irLab=0;requestAnimationFrame(()=>$("#lab-home").scrollIntoView({block:"start"}))}else window.scrollTo({top:0});
 }
 const menu=(btn,m)=>{$(btn).onclick=e=>{e.stopPropagation();$(m).classList.toggle("hide")}};
 menu("#more-b","#more-m");
@@ -588,7 +590,7 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
  const aviso=txt=>{if(!dica){dica=document.createElement("div");dica.className="egg-dica";document.body.appendChild(dica)}const r=L.getBoundingClientRect();dica.textContent=txt;dica.style.left=(r.left+r.width/2)+"px";dica.style.top=(r.bottom+8)+"px";dica.classList.remove("vis");void dica.offsetWidth;dica.classList.add("vis")};
  L.addEventListener("click",e=>{const agora=performance.now();if(agora-t0>1200)n=0;t0=agora;n++;
   if(n===3)aviso("Hmm... mais 2!");if(n===4)aviso("Quase... mais 1!");
-  if(n>=5){n=0;e.preventDefault();location.hash="laboratorio"}});}
+  if(n>=5){n=0;e.preventDefault();try{localStorage.setItem("estudos-yaya-lab-on","1")}catch(x){}window.__irLab=1;if(location.hash.slice(1)==="inicio"||!location.hash)rota();else location.hash="inicio"}});}
 /* sair da conta */
 document.addEventListener("click",e=>{const s=e.target.closest("[data-sair]");if(s){e.preventDefault();$("#more-m")?.classList.add("hide");$("#tmore-m")?.classList.add("hide");window.CONTA&&CONTA.sair()}});
 /* rodinha do mouse rola na horizontal as áreas que só rolam para o lado */
