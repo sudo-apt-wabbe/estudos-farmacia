@@ -19,7 +19,7 @@ Site de estudos de Farmácia: revisão das disciplinas, simulados e ferramentas 
 - **Anotações** livres.
 - Logo animada no cabeçalho (faíscas, gotas, bolhas e fórmulas ao passar o mouse ou tocar).
 - **Segredo — Laboratório de Misturas** (clique 5 vezes seguidas na logo): jogo de combinar química com mais de 2.600 itens (elementos, moléculas, orgânicos, sais, ácidos, bases, óxidos e fármacos), reações com subprodutos (neutralização, efervescência, acetilação), fusão nuclear e um livro de descobertas. Depois de desbloqueado, o laboratório fica aberto no fim da tela inicial. O motor fica em `lab.js`.
-- **Segredo 2 — Esquadrão Antídoto** (só no teclado do computador: ↑ ↑ ↓ ↓ ← → ← → B A Enter): jogo de tiro de plataforma com tema de farmácia. Os inimigos são elementos químicos (Na, K, Hg, Pb, radicais livres), as armas são itens de farmácia (seringa, spray antisséptico, laser UV, chama de Bunsen, vacina) e no fim tem o chefe Reator Tóxico. O jogo fica em `antidoto.js`.
+- **Segredo 2 — Dr. Fúria: Plantão Tóxico** (só no teclado do computador: ↑ ↑ ↓ ↓ ← → ← → B A Enter): jogo de tiro em primeira pessoa no estilo dos anos 90, todo desenhado por código. Os inimigos são elementos químicos (Na, Hg, Pb, Cl e o chefe U), as armas são itens de farmácia (bisturi, pistola de seringas, escopeta de comprimidos, metralhadora de cápsulas, desfibrilador de plasma e Megadose) e o painel mostra um médico bravo que reage ao jogo. O jogo fica em `antidoto.js`.
 - Tela de login (entrar / criar conta) no estilo do Mercado Negro. As contas ficam só no navegador, com a senha guardada como hash.
 - Rodinha do mouse rola as áreas horizontais.
 - Painel de sugestões na tela inicial: abre um pedido (issue) já preenchido neste repositório ou envia pelo WhatsApp.
@@ -35,7 +35,7 @@ Site de estudos de Farmácia: revisão das disciplinas, simulados e ferramentas 
 | `conteudo.js` | Conteúdo: disciplinas, questões, glossário, figuras, tabela periódica |
 | `app.js` | Funcionamento: páginas, simulado, busca, agenda, tema |
 | `entrar.js` | Tela de login e contas (salvas no navegador) |
-| `antidoto.js` | Esquadrão Antídoto: jogo secreto do código de setas |
+| `antidoto.js` | Dr. Fúria: jogo secreto do código de setas |
 | `lab.js` | Laboratório de Misturas: banco de compostos gerado e o jogo |
 
 Para mudar o conteúdo (resumos, questões, termos), edite o `conteudo.js`.
