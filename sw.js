@@ -1,6 +1,6 @@
 /* Service worker: guarda o site no celular para abrir sem internet.
    Busca a versão nova na rede quando dá; sem internet, usa a cópia guardada. */
-const CACHE = "estudos-farmacia-1796859354";
+const CACHE = "estudos-farmacia-1796859494";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./manifest.json"]).catch(() => {}))); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
