@@ -355,22 +355,55 @@ function tickCont(){
   el.innerHTML=ms?[[d,"dias"],[h,"horas"],[m,"min"]].map(([v,l])=>`<span><b>${v}</b><small>${l}</small></span>`).join(""):"<span><b>É hoje!</b><small>Boa prova!</small></span>";
 }
 setInterval(tickCont,30000);
-const iniOrig=P.inicio;
+/* Tela inicial calma: poucas seções, bem separadas, que aparecem suavemente ao rolar */
 P.inicio=()=>{
-  iniOrig();
+  const h=new Date().getHours(),saud=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";
+  const tot=D.reduce((a,d)=>a+topicos(d).length,0),ok=D.reduce((a,d)=>a+topicos(d).filter(t=>feito[t.k]).length,0),p=tot?Math.round(ok/tot*100):0;
+  const last=dados.last,menor=[...D].sort((a,b)=>pct(a)-pct(b))[0],prx=proximos()[0],ult=dados.hist[0];
   const seq=sequencia(),sem=questoesSemana(),rev=paraHoje().length,er=dados.erros.length;
-  $(".ola")?.insertAdjacentHTML("afterend",contagem());
-  $(".benef")?.insertAdjacentHTML("afterend",`<div class="xt-home">
-   <div class="glass pad xt-evo"><div class="row" style="justify-content:space-between;margin:0"><h3>Sua evolução no simulado</h3><a class="btn g sm" href="#simulado">Fazer simulado</a></div>${grafico()||`<p class="soft" style="margin-top:10px">Faça o primeiro simulado para ver suas notas aqui em um gráfico.</p>`}</div>
-   <div class="xt-mini">
-    <a class="glass xt-mc" href="#conquistas"><span class="xt-fogo">${ico("agenda")}</span><span><b>${seq} dia${seq===1?"":"s"}</b><small>de sequência</small></span></a>
-    <a class="glass xt-mc" href="#conquistas"><span>${ico("ok")}</span><span><b>${sem}/${dados.meta}</b><small>questões na semana</small></span><i class="bar"><i data-w="${Math.min(100,sem/dados.meta*100)}"></i></i></a>
-    <a class="glass xt-mc" href="#revisar"><span>${ico("nota")}</span><span><b>${rev}</b><small>cartões para hoje</small></span></a>
-    <a class="glass xt-mc" href="#erros"><span>${ico("x")}</span><span><b>${er}</b><small>no caderno de erros</small></span></a>
-   </div></div>`);
-  $(".circulos")?.insertAdjacentHTML("beforeend",[["revisar","nota","Revisar hoje"],["erros","x","Caderno de erros"],["ligar","atomo","Ligar conceitos"],["doses","calc","Calculadora de doses"],["conquistas","ok","Conquistas"],["backup","casa","Backup e app"]].map(t=>`<a class="circ glass" href="#${t[0]}">${ico(t[1])}${t[2]}</a>`).join(""));
-  tickCont();animar();
+  const n=prx?dias(prx.d):null;
+  const sub=prx&&n>=0&&n<=30?"Um passo de cada vez até a prova.":"Escolha por onde começar.";
+  view.innerHTML=`<div class="hm">
+  <section class="hm-s hm-ola"><h1>${saud}, ${esc((window.CONTA&&CONTA.nome())||"Yaya")}.</h1><p>${sub}${seq?` Você está há <b>${seq} dia${seq>1?"s":""}</b> estudando seguido.`:""}</p></section>
+
+  <section class="hm-s hm-topo">
+   <a class="banner banner-p glass" href="#${esc(last?last.r:menor.id)}" id="cont"><div><span class="etq">${last?"Continuar de onde parei":"Sugestão para começar"}</span><h1>${esc(last?last.l:menor.nome)}</h1><p>${esc(last?last.s:"É a disciplina com menos assuntos revisados.")}</p>
+    <div class="bprog"><span>Progresso geral</span><span class="bar"><i data-w="${p}"></i></span><b style="color:#fff">${p}%</b></div><span class="bbtn">Continuar ${ico("seta")}</span></div><span class="bnum" aria-hidden="true">${p}%</span></a>
+   ${prx&&n>=0&&n<=30?contagem():`<a class="glass hm-prova" href="#agenda"><span class="etq">Próxima prova</span><h2>${prx&&n>=0?esc(prx.t):"Nenhuma prova marcada"}</h2><p class="soft">${prx&&n>=0?`${pdate(prx.d).toLocaleDateString("pt-BR",{day:"numeric",month:"long"})} · ${emDias(n)}`:"Marque a data na agenda e a contagem aparece aqui."}</p><span class="hm-link">Abrir agenda ${ico("seta")}</span></a>`}
+  </section>
+
+  <section class="hm-s"><h2 class="hm-t">Para hoje</h2>
+   <div class="hm-3">
+    <a class="glass hm-c" href="#revisar"><span class="hm-ic">${ico("nota")}</span><b>${rev}</b><span>cartões para revisar</span></a>
+    <a class="glass hm-c" href="#simulado"><span class="hm-ic">${ico("prova")}</span><b>${ult?nf(ult.nota,1):"—"}</b><span>${ult?"última nota no simulado":"faça seu primeiro simulado"}</span></a>
+    <a class="glass hm-c" href="#erros"><span class="hm-ic">${ico("x")}</span><b>${er}</b><span>${er===1?"questão":"questões"} no caderno de erros</span></a>
+   </div></section>
+
+  <section class="hm-s"><div class="hm-th"><h2 class="hm-t">Disciplinas</h2><a class="hm-link" href="#disciplinas">Ver todas ${ico("seta")}</a></div>
+   <div class="grid st">${D.map(cardDisc).join("")}</div></section>
+
+  <section class="hm-s"><h2 class="hm-t">Seu progresso</h2>
+   <div class="hm-prog"><div class="glass pad">${grafico()||`<p class="soft">Faça um simulado e suas notas aparecem aqui num gráfico.</p>`}</div>
+    <a class="glass pad hm-meta" href="#conquistas"><span class="etq">Meta da semana</span><b>${sem} de ${dados.meta} questões</b><span class="bar"><i data-w="${Math.min(100,sem/dados.meta*100)}"></i></span><small>${Object.keys(dados.conq).length} de ${CONQ.length} medalhas · ver conquistas</small></a></div></section>
+
+  <section class="hm-s"><h2 class="hm-t">Ferramentas</h2>
+   <div class="hm-tools">${[["agenda","agenda","Agenda"],["ligar","atomo","Ligar conceitos"],["doses","calc","Calculadora de doses"],["glossario","gloss","Glossário"],["corpo","corpo","Corpo humano"],["moleculas","atomo","Moléculas"],["anotacoes","nota","Anotações"],["backup","casa","Backup e app"]].map(t=>`<a class="hm-tool" href="#${t[0]}">${ico(t[1])}${t[2]}</a>`).join("")}</div></section>
+
+  <section class="hm-s"><details class="glass hm-fbw"><summary><span class="hm-ic">${ico("mente")}</span><span><b>Tem uma ideia para o site?</b><small>Mande uma sugestão ou avise de um erro.</small></span>${ico("chev")}</summary><section class="banner fb" id="fb" aria-label="Enviar sugestão"></section></details></section>
+
+  ${window.LAB&&LAB.liberado()?`<section class="hm-s lab-home" id="lab-home"><div class="sec"><h2>${ico("frasco")} Laboratório de Misturas</h2><span class="lab-segredo">Segredo desbloqueado</span></div><p class="soft" style="margin:-6px 0 14px">Arraste um item sobre o outro para misturar. No celular, toque em dois itens da bancada.</p><div id="lab-box"></div></section>`:""}
+  </div>`;
+  if($("#lab-box"))LAB.render($("#lab-box"),{esc,ico,embutido:true});
+  if(last)$("#cont").onclick=e=>{if(last.go){e.preventDefault();ir(last.go)}};
+  feedback();tickCont();revelar();
 };
+/* seções aparecem devagar quando entram na tela */
+function revelar(){
+  const els=$$(".hm-s");
+  if(reduz||!("IntersectionObserver"in window)){els.forEach(e=>e.classList.add("vis"));animar();return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target);animar()}}),{rootMargin:"0px 0px -8% 0px",threshold:.05});
+  els.forEach(e=>io.observe(e));
+}
 
 /* ---------- cor de cada disciplina e menu ---------- */
 function colorir(){

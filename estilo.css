@@ -780,3 +780,39 @@ body.modo-prova header,body.modo-prova .tabbar,body.modo-prova #xt-foco{display:
 .dh.xt-cor .ic{background:color-mix(in srgb,var(--dc) 28%,transparent)!important}
 .xt-dbar{grid-column:1/-1}.xt-dbar svg{width:16px;height:16px;flex:none}
 .xt-fring.ring{width:150px;height:150px}.xt-fring.ring b{font-size:30px}
+
+/* ===== TELA INICIAL CALMA (menos elementos, mais espaço, aparece ao rolar) ===== */
+html{scroll-behavior:smooth}
+.hm{display:grid;gap:clamp(56px,8vw,96px);padding:clamp(24px,4vw,48px) 0 clamp(48px,6vw,80px)}
+.hm-s{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.hm-s.vis{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.hm-s{opacity:1;transform:none;transition:none}}
+.hm-ola h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.02em}.hm-ola p{color:var(--soft);font-size:clamp(17px,1.6vw,20px);margin-top:10px;max-width:60ch}
+.hm-ola p b{color:var(--ink)}
+.hm-t{font-size:clamp(22px,2.4vw,28px);margin:0 0 22px}
+.hm-th{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.hm-link{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;color:var(--soft);text-decoration:none;transition:color .25s,gap .25s}
+.hm-link:hover{color:var(--ink);gap:10px}.hm-link svg{width:16px;height:16px}
+.hm-topo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.hm-topo .banner-p{min-height:320px}.hm-topo .xt-cont{margin:0;display:flex;flex-direction:column;justify-content:center}
+.hm-prova{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:28px;border-radius:22px;text-decoration:none;color:var(--ink)}
+.hm-prova .etq,.hm-meta .etq{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}.hm-prova .hm-link{margin-top:10px}
+.hm-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.hm-c{display:grid;gap:4px;padding:28px;border-radius:22px;text-decoration:none;color:var(--ink);transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.hm-c:hover{transform:translateY(-4px)}.hm-c b{font-size:clamp(32px,3.6vw,44px);line-height:1.1;margin-top:14px}.hm-c>span:last-child{color:var(--soft)}
+.hm-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--accbg);flex:none}.hm-ic svg{width:22px;height:22px;color:var(--gold)}
+.hm .grid{gap:24px}
+.hm-prog{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}
+.hm-meta{display:flex;flex-direction:column;justify-content:center;gap:12px;text-decoration:none;color:var(--ink)}.hm-meta b{font-size:24px}.hm-meta .bar{height:8px;margin:0}.hm-meta small{color:var(--soft)}
+.hm-tools{display:flex;flex-wrap:wrap;gap:12px}
+.hm-tool{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:99px;background:var(--chip);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--ink);font-weight:500;transition:background .25s,transform .3s}
+.hm-tool:hover{background:var(--glass2);transform:translateY(-2px)}.hm-tool svg{width:18px;height:18px;color:var(--soft)}
+.hm-fbw{border-radius:22px;overflow:hidden}
+.hm-fbw summary{display:flex;align-items:center;gap:16px;padding:22px 26px;cursor:pointer;list-style:none}.hm-fbw summary::-webkit-details-marker{display:none}
+.hm-fbw summary small{display:block;color:var(--soft)}.hm-fbw summary>svg{margin-left:auto;width:20px;height:20px;transition:transform .3s}
+.hm-fbw[open] summary>svg{transform:rotate(180deg)}.hm-fbw .fb{min-height:0;border-radius:0;box-shadow:none;background:transparent;border:0;padding-top:0}
+.hm .xt-graf{margin-top:0}
+/* rolagem mais leve: sem desfoque atrás dos cartões da tela inicial */
+.hm .glass:not(.banner-p){-webkit-backdrop-filter:none;backdrop-filter:none}
+@media(max-width:860px){.hm-topo,.hm-prog{grid-template-columns:minmax(0,1fr)}.hm-3{grid-template-columns:minmax(0,1fr);gap:14px}.hm-c{grid-template-columns:auto 1fr;align-items:center;column-gap:16px;padding:20px}.hm-c b{margin:0;grid-row:span 2;font-size:30px;order:-1}.hm-c .hm-ic{display:none}.hm-topo .banner-p{min-height:240px}.hm .grid{gap:14px}}
+@media(max-width:600px){.hm .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hm .card p,.hm .card .meta{display:none}.hm .card{padding:16px}.hm .card h3{font-size:15px}}
