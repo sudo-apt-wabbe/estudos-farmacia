@@ -63,4 +63,6 @@ Progresso, anotações e agenda ficam salvos no navegador de quem usa (localStor
 
 - O site reconhece celular, tablet e computador (`dispositivo.js`): cabeçalho compacto no celular, menos efeitos pesados no celular e tablet, textos com "toque" ou "clique" conforme o aparelho.
 
-Arquivos novos: `dispositivo.js`, `extras.js` (todas as funções acima), `manifest.json`, `sw.js`, `icones/`.
+- Liquid Glass (`liquid.js`), seguindo as regras da Apple: vidro só no cabeçalho, barra de baixo, menus e botões flutuantes; refração nas bordas no Chrome/Edge do PC; cápsula que desliza até a aba atual; respeita "reduzir transparência".
+
+Arquivos novos: `liquid.js`, `dispositivo.js`, `extras.js` (todas as funções acima), `manifest.json`, `sw.js`, `icones/`.
