@@ -47,3 +47,18 @@ Baixe os arquivos e abra o `index.html` no navegador. Não precisa instalar nada
 Progresso, anotações e agenda ficam salvos no navegador de quem usa (localStorage), não no servidor.
 
 > Material de revisão. Confira sempre com as aulas e o material dos professores.
+
+## Novidades
+
+- **Revisar hoje** (`#revisar`): flashcards com repetição espaçada (Errei / Difícil / Fácil).
+- **Caderno de erros** (`#erros`): guarda as questões erradas no simulado; sai quando você acerta.
+- **Modo prova**: no Simulado, 20 questões difíceis, cronômetro, tela cheia e sem sair até entregar.
+- **Ligar conceitos** (`#ligar`): arrastar a pergunta até a resposta.
+- **Calculadora de doses** (`#doses`): dose por peso, regra de três, gotejamento, diluição e porcentagem, passo a passo.
+- **Conquistas e metas** (`#conquistas`): sequência de dias, meta semanal e medalhas.
+- **Modo foco**: botão "Foco" no canto (Pomodoro 25/5).
+- Desenhar por cima das figuras, esquemas que abrem e fecham, resumo de 1 minuto, contagem para a prova e gráfico das notas.
+- Matérias novas: Farmacologia, Bioquímica e Microbiologia (`conteudo2.js`). Figuras detalhadas em `figs.js`.
+- Cada conta tem o próprio progresso. **Backup e app** (`#backup`): exportar/importar e instalar como aplicativo (funciona sem internet).
+
+Arquivos novos: `extras.js` (todas as funções acima), `manifest.json`, `sw.js`, `icones/`.

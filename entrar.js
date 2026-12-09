@@ -11,6 +11,28 @@ window.CONTA = (() => {
   let contas = ler(K_CONTAS, {}), sessao = ler(K_SESSAO, null);
   if (sessao && !contas[sessao]) sessao = null;
 
+  /* Progresso separado por conta: os dados da conta ativa ficam nas chaves normais
+     (o app.js lê elas). Ao trocar de conta, guarda uma cópia da conta anterior em
+     "estudos-yaya-conta:<usuário>" e traz a cópia da nova. A primeira conta a entrar
+     herda o progresso que já existia. */
+  const K_DONO = "estudos-yaya-dono", PRE = "estudos-yaya-";
+  const fixa = k => /^estudos-yaya-(contas|sessao|tema|dono|conta:.*)$/.test(k);
+  const chavesDados = () => { const l = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(PRE) && !fixa(k)) l.push(k); } return l; };
+  function trocarDono(novo) {
+    try {
+      const dono = localStorage.getItem(K_DONO);
+      if (dono === novo) return false;
+      localStorage.setItem(K_DONO, novo);
+      if (!dono) return false;
+      const copia = {}; for (const k of chavesDados()) { copia[k] = localStorage.getItem(k); localStorage.removeItem(k); }
+      localStorage.setItem(PRE + "conta:" + dono, JSON.stringify(copia));
+      const dela = JSON.parse(localStorage.getItem(PRE + "conta:" + novo) || "{}");
+      for (const [k, v] of Object.entries(dela)) if (k.startsWith(PRE) && !fixa(k)) localStorage.setItem(k, v);
+      return true;
+    } catch (e) { return false; }
+  }
+  if (sessao) trocarDono(sessao);
+
   async function hash(texto) {
     if (window.crypto && crypto.subtle) {
       const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
@@ -44,7 +66,7 @@ window.CONTA = (() => {
         <button class="en-botao en-destaque" type="submit">${cad ? "Criar conta" : "Entrar"}</button>
       </form>
       <button type="button" class="en-botao en-contorno en-trocar">${cad ? "Já tenho conta" : "Criar conta"}</button>
-      <p class="en-nota">A conta e o seu progresso ficam salvos só neste navegador.${!cad && !nContas ? " Primeira vez aqui? Toque em <b>Criar conta</b>." : ""}</p>
+      <p class="en-nota">A conta e o seu progresso ficam salvos só neste navegador. Cada conta tem o próprio progresso.${!cad && !nContas ? " Primeira vez aqui? Toque em <b>Criar conta</b>." : ""}</p>
     </main>`;
     document.documentElement.classList.add("sem-login");
     const f = el.querySelector("form"), erro = el.querySelector(".en-erro");
@@ -68,6 +90,7 @@ window.CONTA = (() => {
         if (!contas[k] || contas[k].h !== await hash(k + ":" + s)) { volta(); return mostraErro("Usuário ou senha incorretos."); }
       }
       sessao = k; gravar(K_SESSAO, k);
+      if (trocarDono(k)) { location.reload(); return; }
       el.classList.add("saindo");
       setTimeout(() => { el.remove(); document.documentElement.classList.remove("sem-login"); dispatchEvent(new HashChangeEvent("hashchange")); }, 420);
     };

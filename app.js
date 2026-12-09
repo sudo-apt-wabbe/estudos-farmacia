@@ -2,7 +2,7 @@
    APP: navegação, páginas e simulado.
    O conteúdo (resumos, questões, glossário...) fica em conteudo.js
    ============================================================= */
-{
+/* (sem bloco externo: extras.js usa estas funções) */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
@@ -607,4 +607,4 @@ addEventListener("wheel",e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)
    else el.scrollLeft+=d;return}
   el=el.parentElement}},{passive:false});
 addEventListener("hashchange",rota);rota();
-}
+
