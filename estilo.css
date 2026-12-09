@@ -816,3 +816,73 @@ html{scroll-behavior:smooth}
 .hm .glass:not(.banner-p){-webkit-backdrop-filter:none;backdrop-filter:none}
 @media(max-width:860px){.hm-topo,.hm-prog{grid-template-columns:minmax(0,1fr)}.hm-3{grid-template-columns:minmax(0,1fr);gap:14px}.hm-c{grid-template-columns:auto 1fr;align-items:center;column-gap:16px;padding:20px}.hm-c b{margin:0;grid-row:span 2;font-size:30px;order:-1}.hm-c .hm-ic{display:none}.hm-topo .banner-p{min-height:240px}.hm .grid{gap:14px}}
 @media(max-width:600px){.hm .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hm .card p,.hm .card .meta{display:none}.hm .card{padding:16px}.hm .card h3{font-size:15px}}
+
+/* ===== DISPOSITIVOS (html[data-disp]=celular|tablet|pc, definido no <head>) ===== */
+.busca-b{display:none}
+/* celular e tablet: mais leve (sem desfoque nos cartões, sem fundo animado, sem partículas) */
+:is([data-disp=celular],[data-disp=tablet]) .glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--glass2)}
+:is([data-disp=celular],[data-disp=tablet]) .glass::after{display:none}
+:is([data-disp=celular],[data-disp=tablet]) :is(.orbs,#fx,.c-ponto,.c-anel){display:none!important}
+:is([data-disp=celular],[data-disp=tablet]) :is(.card,.tile,.circ,.banner){will-change:auto}
+:is([data-disp=celular],[data-disp=tablet]) .top nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:light-dark(#2b2b2a,#121212)!important}
+:is([data-disp=celular],[data-disp=tablet]) .tabbar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:light-dark(#2b2b2a,#151515)!important}
+:is([data-disp=celular],[data-disp=tablet]) .lw b span{animation:none!important}
+[data-toque="1"] *{-webkit-tap-highlight-color:transparent}
+[data-toque="1"] .btn,[data-toque="1"] .tabs button{min-height:46px}
+
+/* barra de baixo (celular e tablet) */
+:is([data-disp=celular],[data-disp=tablet]) body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+:is([data-disp=celular],[data-disp=tablet]) .top nav .nl,:is([data-disp=celular],[data-disp=tablet]) .top nav .more,:is([data-disp=celular],[data-disp=tablet]) .hl{display:none}
+:is([data-disp=celular],[data-disp=tablet]) .tabbar{display:flex;position:fixed;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:40;padding:6px;border-radius:20px;justify-content:space-around}
+:is([data-disp=celular],[data-disp=tablet]) .tabbar a,:is([data-disp=celular],[data-disp=tablet]) .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:14px;font-size:11px;font-weight:500;text-decoration:none;background:none;border:0;font-family:inherit}
+:is([data-disp=celular],[data-disp=tablet]) .tabbar svg{width:22px;height:22px}
+:is([data-disp=celular],[data-disp=tablet]) .tabbar .menu{bottom:calc(100% + 8px);top:auto;right:0;transform-origin:bottom right}
+:is([data-disp=celular],[data-disp=tablet]) body.inexam .tabbar{display:none}
+
+/* celular: cabeçalho de uma linha, busca num botão, some ao rolar */
+[data-disp=celular] .top{position:sticky;top:0;margin:0;padding:0;transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+[data-disp=celular].top-some .top{transform:translateY(-100%)}
+[data-disp=celular] .top nav{display:flex!important;align-items:center;gap:6px;padding:max(6px,env(safe-area-inset-top)) 12px 6px!important;min-height:52px;grid-template-areas:none!important}
+[data-disp=celular] .logo{padding:0;gap:6px;margin-right:auto}
+[data-disp=celular] .lm{width:34px!important;height:28px!important}
+[data-disp=celular] .lw small{font-size:9px}[data-disp=celular] .lw b{font-size:16px!important}
+[data-disp=celular] .hr{display:flex!important;gap:6px;width:auto}
+[data-disp=celular] .tema-b{width:40px;height:40px;margin:0}
+[data-disp=celular] .busca-b{display:grid}
+[data-disp=celular] .hsearch{display:none;position:absolute;left:0;right:0;top:100%;margin:0!important;max-width:none!important;padding:8px 12px 10px;background:light-dark(#2b2b2a,#121212);border-bottom:1px solid var(--dk-line)}
+[data-disp=celular].busca-on .hsearch{display:block;animation:xtIn .25s}
+[data-disp=celular] .hsearch .results{left:12px;right:12px;max-height:60vh;overflow:auto}
+[data-disp=celular] .wrap{padding-left:16px;padding-right:16px}
+[data-disp=celular] .head{padding-top:22px}.head h1{overflow-wrap:anywhere}
+[data-disp=celular] .hm{gap:52px;padding-top:20px}
+[data-disp=celular] .hm-ola h1{font-size:30px}
+[data-disp=celular] .hm-s{transition-duration:.6s}
+[data-disp=celular] #xt-foco{bottom:calc(92px + env(safe-area-inset-bottom));right:12px}
+[data-disp=celular] #xt-toasts{bottom:calc(96px + env(safe-area-inset-bottom));width:calc(100% - 24px)}
+
+/* tablet: cabeçalho de uma linha com busca no meio, mais colunas, alvos de toque maiores */
+[data-disp=tablet] .top{margin:0;padding:0}
+[data-disp=tablet] .top nav{display:flex!important;align-items:center;gap:14px;padding:max(8px,env(safe-area-inset-top)) 20px 8px!important;grid-template-areas:none!important}
+[data-disp=tablet] .logo{padding:0}
+[data-disp=tablet] .hr{display:flex!important;flex:1;justify-content:flex-end;gap:10px}
+[data-disp=tablet] .hr .hsearch{display:block;flex:1;max-width:520px;margin:0}
+[data-disp=tablet] .tabbar{left:50%;right:auto;transform:translateX(-50%);width:min(620px,calc(100% - 32px));padding:8px}
+[data-disp=tablet] .tabbar a,[data-disp=tablet] .tabbar button{flex-direction:row;justify-content:center;gap:8px;font-size:14px;padding:10px 6px}
+[data-disp=tablet] .hm-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+[data-disp=tablet] .hm-c{display:grid;padding:22px}.hm-c .hm-ic{display:grid}
+[data-disp=tablet] .hm .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+[data-disp=tablet][data-orient=em-pe] .hm-topo,[data-disp=tablet][data-orient=em-pe] .hm-prog{grid-template-columns:minmax(0,1fr)}
+[data-disp=tablet] #xt-foco{bottom:calc(96px + env(safe-area-inset-bottom))}
+[data-disp=tablet] .xt-lig{gap:24px}
+[data-disp=tablet] .hm-c{grid-template-columns:none!important;align-items:start}[data-disp=tablet] .hm-c b{order:0;grid-row:auto;margin-top:12px;font-size:36px}
+[data-disp=celular] #xt-foco:not(.ativo) .xt-fp{padding:12px;border-radius:50%}[data-disp=celular] #xt-foco:not(.ativo) #xt-ft{display:none}
+[data-disp=celular] .xt-fp svg{width:20px;height:20px}
+/* celular: textos e blocos mais compactos */
+[data-disp=celular] .head p,[data-disp=celular] .dh p{font-size:16px}
+[data-disp=celular] .dh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:20px 0 12px}
+[data-disp=celular] .dh .ic{display:none}[data-disp=celular] .dh>div{grid-column:1}[data-disp=celular] .dh>:last-child:not(div){grid-column:2;grid-row:1;align-self:start}
+[data-disp=celular] .dh h1{font-size:30px}
+[data-disp=celular] #sm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+[data-disp=celular] #sm>*{font-size:14px;padding:10px 12px;min-width:0}
+[data-disp=celular] .xt-faixa small{display:none}[data-disp=celular] .xt-faixa{padding:12px 14px}
+[data-disp=tablet] #sm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}

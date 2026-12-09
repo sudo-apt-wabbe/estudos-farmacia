@@ -61,4 +61,6 @@ Progresso, anotações e agenda ficam salvos no navegador de quem usa (localStor
 - Matérias novas: Farmacologia, Bioquímica e Microbiologia (`conteudo2.js`). Figuras detalhadas em `figs.js`.
 - Cada conta tem o próprio progresso. **Backup e app** (`#backup`): exportar/importar e instalar como aplicativo (funciona sem internet).
 
-Arquivos novos: `extras.js` (todas as funções acima), `manifest.json`, `sw.js`, `icones/`.
+- O site reconhece celular, tablet e computador (`dispositivo.js`): cabeçalho compacto no celular, menos efeitos pesados no celular e tablet, textos com "toque" ou "clique" conforme o aparelho.
+
+Arquivos novos: `dispositivo.js`, `extras.js` (todas as funções acima), `manifest.json`, `sw.js`, `icones/`.
