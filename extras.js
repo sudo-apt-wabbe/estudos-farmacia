@@ -136,6 +136,13 @@ simSetup=function(){
     try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}
     iniciar(montar(sel,3,20),3);dados.crono=crono;salvar();
   };
+  const prof=mats().flatMap(fixas).filter(q=>q.prof);
+  if(prof.length){
+    const pe=document.createElement("div");pe.className="glass pad xt-prova";
+    pe.innerHTML=`<div>${ico("livro")}<span><b>Material da professora</b><small>${prof.length} questões tiradas das aulas, listas e da AV1 que a Yasmin mandou. É o que ela acha que vai cair.</small></span></div><button class="btn a" id="xt-prof">Treinar 20 questões</button>`;
+    el.after(pe);
+    $("#xt-prof").onclick=()=>iniciar(shuffle(prof.slice()).slice(0,20).map(mix),dados.dif);
+  }
 };
 addEventListener("hashchange",()=>{if(S.modoProva&&S.fase==="prova"&&location.hash!=="#simulado"){location.hash="simulado";toast("Modo prova: entregue a prova antes de sair.","prova")}});
 
